@@ -474,7 +474,7 @@ dialog::backdrop{background:rgba(6,5,4,.88);backdrop-filter:blur(4px)}
   <a class="logo" href="#top" aria-label="Studio 04AM, home"><img src="a/logo-nav.webp?v=2" alt="Studio 04AM" width="103" height="40" fetchpriority="high"></a>
   </div>
 </header>
-<nav class="drawer" id="drawer" aria-label="Mobile"><a href="#films">Films</a><a href="#programme">Programme</a><a href="#music">Music</a><a href="#photography">Photography</a><a href="#bimsr">Brand identity</a><a href="#ai">AI &amp; technology</a><a href="#services">Services</a><a href="#rentals">Rentals</a><a href="#studio">Studio</a><a href="#contact">Contact</a></nav>
+<nav class="drawer" id="drawer" aria-label="Mobile"><a href="#films">Films</a><a href="#programme">Programme</a><a href="#music">Music</a><a href="#bimsr">Brand identity</a><a href="#ai">AI &amp; technology</a><a href="#services">Services</a><a href="#rentals">Rentals</a><a href="#studio">Studio</a><a href="#contact">Contact</a></nav>
 
 <main id="top">
 <section class="portal" id="portal" aria-label="Studio 04AM">
@@ -636,12 +636,7 @@ dialog::backdrop{background:rgba(6,5,4,.88);backdrop-filter:blur(4px)}
  </div>
 </section>
 
-<section class="band paper" id="photography">
- <div class="wrap">
-  <div class="sec-h"><div><div class="lbl">Photography</div><h2 class="t up">Portraits</h2></div></div>
-  <div class="prt" id="prt"></div>
- </div>
-</section>
+
 
 <section class="band bim" id="bimsr">
  <div class="wrap">
@@ -769,7 +764,7 @@ stills.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)ret
 const SET=[['a/set-arri.webp','Camera operator on an ARRI rig'],['a/set-tree.webp','Script supervision at the monitor'],['a/set-sound.webp','Video village, monitor and headphones'],['a/set-night.webp','Blocking a scene under a tree'],['a/set-notes.webp','Sound and script notes beside the cart'],['a/set-monitor.webp','Lighting a night interior'],['a/set-wrap.webp','Cast and crew under the tent at night']];
 $('#sheet').innerHTML=SET.map((s,i)=>`<figure class="cine" data-g="set" data-i="${i}" role="button" tabindex="0" aria-label="Open ${esc(s[1])}"><img class="dev-img" src="${s[0]}" alt="${esc(s[1])}" loading="lazy"></figure>`).join('');
 const PRT=[['a/portrait-1.webp','Portrait in ivory satin, seated'],['a/portrait-2.webp','Portrait in ivory satin, the bow'],['a/portrait-3.webp','Portrait in red, on a stool']];
-$('#prt').innerHTML=PRT.map((s,i)=>`<button data-g="prt" data-i="${i}" aria-label="Open portrait ${i+1}"><img class="dev-img" src="${s[0]}" alt="${esc(s[1])}" loading="lazy"></button>`).join('');
+if($('#prt'))$('#prt').innerHTML=PRT.map((s,i)=>`<button data-g="prt" data-i="${i}" aria-label="Open portrait ${i+1}"><img class="dev-img" src="${s[0]}" alt="${esc(s[1])}" loading="lazy"></button>`).join('');
 
 /* BIMSR crests, swatches */
 const BIM=[['https://www.bimsr.com/img/homepage/Hospital%20Reception.jpg','The BIMSR crest on the hospital reception wall'],['a/bim-crest-brown.webp','BIMSR crest in brown on white'],['a/bim-crest-onbrown.webp','BIMSR crest reversed on brown'],['a/bim-crest-grey.webp','BIMSR crest in grey on white'],['a/bim-crest-ongrey.webp','BIMSR crest reversed on grey'],['a/bim-uniforms.webp','BIMSR apparel and uniform colour system']];
@@ -822,7 +817,6 @@ const P=[
  {t:'Dayjoy India',y:2025,c:'Commercials',w:'Dayjoy India',ty:'Brand content',p:['#1f2a24','Brand content reel'],d:'Social content for a direct-selling brand.',href:'https://www.instagram.com/reel/DOz4jobgJOg/',lk:'View on Instagram'},
  {t:'Dayjoy Podcast',y:2025,c:'Podcasts',w:'Khilesh Mahato · Dayjoy',ty:'Podcast reel',p:['#2a2414','Recognition is transformation'],d:'A podcast cut-down for Dayjoy India: Khilesh Mahato, Blue Diamond, on the power of recognition in direct selling.',href:'https://www.instagram.com/reel/DPLQa7rAVOm/',lk:'View on Instagram'},
  {t:'The Nishant Podcast',y:'—',c:'Podcasts',w:'TNP',ty:'Podcast · Episode 08',img:'a/tnp-set.webp',video:'a/tnp-reel.mp4',d:'Multicam studio sessions cut into vertical reels and full YouTube episodes.',href:'#music',lk:'See the podcast',more:[['TNP on Instagram','https://www.instagram.com/thenishantpodcast/'],['Episode: A Filmmaker’s Journey Through Documentary Cinema','https://youtu.be/pmIOF69PQ84'],['Episode: Making Everything Easy for Your Kids?','https://youtu.be/LWK5r_jGm1o']]},
- {t:'Portraits',y:'—',c:'Photography',w:'Studio sessions',ty:'Fashion and model editorials',img:'a/portrait-2.webp',d:'Model portraits and fashion editorials.',href:'#photography',lk:'Open portraits'},
  {t:'BIMSR',y:'—',c:'Design',w:'Birsa Institute of Medical Sciences and Research',ty:'Brand identity · Crest, colour, uniforms',img:'a/bim-crest-brown.webp',d:'Crest, colour system and an apparel and uniform system for a medical college and hospital in Khunti, Jharkhand.',href:'#bimsr',lk:'See the case study'},
  {t:'Eko Dina',y:'—',c:'Design',w:'4given',ty:'Single artwork',img:'a/eko-dina.webp',d:'Single artwork for the band.'},
  {t:'Life Awards',y:'—',c:'Design',w:'Life Awards',ty:'Event poster and media',img:'a/life-awards.webp',d:'Poster design and event media.'},
@@ -957,7 +951,7 @@ reg('.duo figure img','img',6);
 reg('.sheet figure img','img',5);
 reg('.pod figure img','img',5);
 
-reg('.prt img','img',5);
+
 
 reg('.reel video','img',8);
 reg('.sec-h h2','x',i=>i%2?-38:38);
@@ -966,7 +960,7 @@ reg('.focus h3','x',-24);
 reg('.dd-a b','x',36);
 reg('.foot h2','x',-46);
 reg('.reel .wrap','y',-60);
-reg('.prt button','y',i=>[-34,46,-14][i%3]);
+
 reg('.facts','y',-24);
 reg('.ai3','y',-30);
 const pxIO=new IntersectionObserver(es=>es.forEach(en=>{const o=PX.find(p=>p.ref===en.target||p.el===en.target);if(o)PX.filter(p=>p.ref===en.target).forEach(p=>p.on=en.isIntersecting)}),{rootMargin:'25% 0px'});
