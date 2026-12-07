@@ -347,6 +347,9 @@ dialog::backdrop{background:rgba(6,5,4,.88);backdrop-filter:blur(4px)}
 .js .dev-img.in{clip-path:inset(0 0 0 0);transform:none}
 @media (hover:hover) and (pointer:fine){.cine{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Ccircle cx='32' cy='32' r='27' fill='rgba(0,0,0,.35)' stroke='white' stroke-width='1.5'/%3E%3Cpath d='M14 22v-8h8M42 14h8v8M50 42v8h-8M22 50h-8v-8' fill='none' stroke='white' stroke-width='1.5'/%3E%3Cpath d='M28 25l11 7-11 7z' fill='white'/%3E%3C/svg%3E") 32 32,pointer}}
 /* BIMSR case study (compact) */
+.bim-one{display:block;width:100%;max-width:860px;padding:0;border:0;border-radius:4px;overflow:hidden;cursor:zoom-in;background:#fff;aspect-ratio:24/11}
+.bim-one img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.bim-one:hover img{transform:scale(1.015)}
 .bim{background:#f5f5f5;color:var(--ink);border-top:1px solid var(--pline);padding:clamp(40px,5vw,64px) 0}
 .bim .m,.bim .lbl{color:#5b555c}
 .bimg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;height:clamp(150px,15vw,210px)}
@@ -643,10 +646,7 @@ dialog::backdrop{background:rgba(6,5,4,.88);backdrop-filter:blur(4px)}
 <section class="band bim" id="bimsr">
  <div class="wrap">
   <div class="dev" style="margin-bottom:18px"><div><div class="lbl">Brand identity · Healthcare</div><h3 class="t up kd-h">BIMSR</h3><p class="credit">Birsa Institute of Medical Sciences and Research · Crest, colour, uniforms</p></div></div>
-  <div class="bimg">
-   <button class="bi bi-crest" id="crestBtn" data-g="bim" data-i="0" aria-label="Open the BIMSR crest"><img id="crestImg" src="a/bim-crest-brown.webp" alt="BIMSR crest" loading="lazy"><span>Crest · 4 versions</span></button>
-   <div class="bi bi-pal"><div class="swt" id="sw"></div><span>Colour · tap to copy</span></div>
-   <button class="bi bi-uni" data-g="bim" data-i="4" aria-label="Open the BIMSR uniform system"><img src="a/bim-uniforms.webp" alt="BIMSR apparel and uniform colour system" loading="lazy"><span>Uniforms · by role</span></button>
+  <button class="bim-one cine" data-g="bim" data-i="0" aria-label="Open the BIMSR brand board"><img class="dev-img" src="a/bim-board.webp" alt="BIMSR brand board: crest, uniform colour system and palette" loading="lazy" width="2400" height="1100"></button>
   </div>
  </div>
 </section>
@@ -767,10 +767,10 @@ const PRT=[['a/portrait-1.webp','Portrait in ivory satin, seated'],['a/portrait-
 if($('#prt'))$('#prt').innerHTML=PRT.map((s,i)=>`<button data-g="prt" data-i="${i}" aria-label="Open portrait ${i+1}"><img class="dev-img" src="${s[0]}" alt="${esc(s[1])}" loading="lazy"></button>`).join('');
 
 /* BIMSR crests, swatches */
-const BIM=[['a/bim-crest-brown.webp','BIMSR crest in brown on white'],['a/bim-crest-onbrown.webp','BIMSR crest reversed on brown'],['a/bim-crest-grey.webp','BIMSR crest in grey on white'],['a/bim-crest-ongrey.webp','BIMSR crest reversed on grey'],['a/bim-uniforms.webp','BIMSR apparel and uniform colour system']];
+const BIM=[['a/bim-board.webp','BIMSR brand board: crest, uniform colour system and palette'],['a/bim-crest-brown.webp','BIMSR crest in brown on white'],['a/bim-crest-onbrown.webp','BIMSR crest reversed on brown'],['a/bim-crest-grey.webp','BIMSR crest in grey on white'],['a/bim-crest-ongrey.webp','BIMSR crest reversed on grey'],['a/bim-uniforms.webp','BIMSR apparel and uniform colour system']];
 const SW=[['#206A99','Blue','#fff'],['#05737A','Teal','#fff'],['#5B555C','Slate','#fff'],['#9A765E','Brown','#fff'],['#95B5C9','Mist','#14110f'],['#BFB6B4','Stone','#14110f']];
-$('#sw').innerHTML=SW.map(c=>`<button style="background:${c[0]};color:${c[2]}" data-hex="${c[0]}" aria-label="Copy ${c[1]} ${c[0]}">${c[0]}</button>`).join('');
-{const ci=$('#crestImg');let k=0;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(document.hidden)return;k=(k+1)%4;ci.style.opacity=0;setTimeout(()=>{$('#crestBtn').style.background=['#fff','#9a765e','#fff','#5b5b60'][k];ci.src=BIM[k][0];ci.alt=BIM[k][1];$('#crestBtn').dataset.i=k;ci.style.opacity=1},300)},2600);ci.style.transition='opacity .3s,transform 1s'}
+if($('#sw'))$('#sw').innerHTML=SW.map(c=>`<button style="background:${c[0]};color:${c[2]}" data-hex="${c[0]}" aria-label="Copy ${c[1]} ${c[0]}">${c[0]}</button>`).join('');
+if($('#crestImg')){const ci=$('#crestImg');let k=0;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(document.hidden)return;k=(k+1)%4;ci.style.opacity=0;setTimeout(()=>{$('#crestBtn').style.background=['#fff','#9a765e','#fff','#5b5b60'][k];ci.src=BIM[k][0];ci.alt=BIM[k][1];$('#crestBtn').dataset.i=k;ci.style.opacity=1},300)},2600);ci.style.transition='opacity .3s,transform 1s'}
 const toast=$('#toast');let tt;
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-hex]');if(!b)return;const h=b.dataset.hex;try{await navigator.clipboard.writeText(h);toast.textContent=h+' copied'}catch(err){toast.textContent=h}toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1600)});
 const G={set:SET,prt:PRT,bim:BIM},lb=$('#lb'),lbi=$('#lb-i');let lg='set',li=0;
@@ -928,7 +928,7 @@ const all=s=>[...document.querySelectorAll(s)];
 all('.sec-h h2,.dev h2,.reel h2,.foot h2,.focus h3,.dd h3,.ws h3').forEach(h=>{h.innerHTML=`<span class="ln"><span>${h.innerHTML}</span></span>`;h.classList.add('rvm')});
 
 /* staggered reveals: siblings under one parent step by 80ms */
-['.sec-h .lbl','.sec-h > :last-child:not(:first-child)','.intro .wrap > div:first-child','.intro .big','.facts > div','.laurel','.focus .credit','.syn','.focus .cta','.dl > div','.press a','.dev > div > .lbl','.dev .credit','.dev > p','.reel .now','.reel .credit','.reel .logline','.reel .cta','.dd > div','.dd-a','.pod > div','.events li','.ai3 article','.ws','.flow > div','.acc details','.tkt','.fd','.team > div','.quotes blockquote','.foot > .wrap > .lbl','.foot .syn','.foot .cta','.grid4 > div','.bimg > *']
+['.sec-h .lbl','.sec-h > :last-child:not(:first-child)','.intro .wrap > div:first-child','.intro .big','.facts > div','.laurel','.focus .credit','.syn','.focus .cta','.dl > div','.press a','.dev > div > .lbl','.dev .credit','.dev > p','.reel .now','.reel .credit','.reel .logline','.reel .cta','.dd > div','.dd-a','.pod > div','.events li','.ai3 article','.ws','.flow > div','.acc details','.tkt','.fd','.team > div','.quotes blockquote','.foot > .wrap > .lbl','.foot .syn','.foot .cta','.grid4 > div','.bim-one']
  .forEach(sel=>{const seen=new Map();all(sel).forEach(el=>{if(el.classList.contains('rv'))return;const k=el.parentNode,n=seen.get(k)||0;seen.set(k,n+1);el.classList.add('rv');el.style.setProperty('--d',Math.min(n*.08,.56)+'s')})});
 
 /* count-up figures */
