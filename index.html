@@ -339,6 +339,42 @@ dialog::backdrop{background:rgba(6,5,4,.88);backdrop-filter:blur(4px)}
 .js .dev-img{clip-path:inset(3% 2% 3% 2%);transform:scale(1.04);transition:clip-path 1.2s cubic-bezier(.2,.8,.2,1),transform 1.4s cubic-bezier(.2,.8,.2,1)}
 .js .dev-img.in{clip-path:inset(0 0 0 0);transform:none}
 @media (hover:hover) and (pointer:fine){.cine{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Ccircle cx='32' cy='32' r='27' fill='rgba(0,0,0,.35)' stroke='white' stroke-width='1.5'/%3E%3Cpath d='M14 22v-8h8M42 14h8v8M50 42v8h-8M22 50h-8v-8' fill='none' stroke='white' stroke-width='1.5'/%3E%3Cpath d='M28 25l11 7-11 7z' fill='white'/%3E%3C/svg%3E") 32 32,pointer}}
+/* BIMSR case study */
+.bim{background:#f5f5f5;color:var(--ink);border-top:1px solid var(--pline)}
+.bim .m,.bim .lbl{color:#5b555c}
+.bim-hero{position:relative;aspect-ratio:21/9;min-height:min(300px,62vw);overflow:hidden;border-radius:4px;background:#ddd}
+.bim-hero img{width:100%;height:100%;object-fit:cover}
+.bim-hero figcaption{left:16px;bottom:14px}
+.bim-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px 28px;margin:28px 0 0;padding-top:20px;border-top:1px solid #d9d9d9}
+.bim-facts span{display:block;font-size:13px;color:#5b555c}.bim-facts b{font-weight:600}
+.bim-h{margin:clamp(56px,7vw,96px) 0 18px;display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.bim-h h3{margin:0;font-size:clamp(26px,3vw,40px)}
+.crests{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.crests button{padding:0;border:0;border-radius:4px;overflow:hidden;cursor:zoom-in;aspect-ratio:1;background:#fff}
+.crests img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.crests button:hover img{transform:scale(1.03)}
+.motto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,56px);align-items:start;margin-top:28px}
+.motto q{quotes:none;font:600 clamp(28px,3.4vw,46px)/1.15 'Inter Tight',sans-serif;color:#9a765e}
+.motto p{margin:0;color:#5b555c}
+.sw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.sw button{display:flex;flex-direction:column;justify-content:flex-end;gap:2px;min-height:150px;padding:14px;border:1px solid rgba(0,0,0,.06);border-radius:6px;text-align:left;cursor:copy;font:600 14px/1.2 Inter,sans-serif;transition:transform .35s cubic-bezier(.16,.84,.2,1)}
+.sw button:hover{transform:translateY(-4px)}
+.sw button span{font-weight:500;font-size:12px;opacity:.85}
+.sw.tint button{min-height:72px}
+@media(max-width:700px){.sw{grid-template-columns:repeat(3,minmax(0,1fr))}.crests{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.motto{grid-template-columns:minmax(0,1fr)}}
+.world{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px}
+.world figure{margin:0;position:relative;overflow:hidden;border-radius:4px;background:#ddd}
+.world .col{display:grid;gap:12px}
+.world img{width:100%;height:100%;object-fit:cover}
+@media(max-width:760px){.world{grid-template-columns:minmax(0,1fr)}}
+.uni{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.uni button{padding:0;border:0;background:#fff;border-radius:4px;overflow:hidden;cursor:zoom-in;box-shadow:0 20px 50px rgba(0,0,0,.08)}
+.uni ul{margin:16px 0 0;padding:0;list-style:none}
+.uni li{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid #d9d9d9;font-size:15px}
+.uni li b{font-weight:600}
+@media(max-width:820px){.uni{grid-template-columns:minmax(0,1fr)}}
+.toast{position:fixed;left:50%;bottom:90px;z-index:70;translate:-50% 20px;opacity:0;padding:10px 16px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:14px;font-weight:600;transition:opacity .3s,translate .3s;pointer-events:none}
+.toast.on{opacity:1;translate:-50% 0}
 /* floating join tab */
 .join{position:fixed;right:max(2vw,16px);bottom:max(2.4vw,18px);z-index:45;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px 0 18px;border-radius:999px;background:var(--acc);color:#140c08;font:800 15px/1 'Inter Tight',sans-serif;text-transform:uppercase;letter-spacing:.02em;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .45s cubic-bezier(.16,.84,.2,1),opacity .35s,background .25s,color .25s}
 .join i{width:8px;height:8px;border-radius:50%;background:#140c08;animation:jp 2s ease-in-out infinite}
@@ -369,6 +405,7 @@ dialog::backdrop{background:rgba(6,5,4,.88);backdrop-filter:blur(4px)}
 </head>
 <body>
 <div class="sbar" id="sbar" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <a class="join" id="join" href="#contact"><i aria-hidden="true"></i>Join us</a>
 
 <header class="nav" id="nav">
@@ -379,7 +416,7 @@ dialog::backdrop{background:rgba(6,5,4,.88);backdrop-filter:blur(4px)}
   <button class="btn mbtn" id="mbtn" aria-expanded="false" aria-controls="drawer">Menu</button>
  </div>
 </header>
-<nav class="drawer" id="drawer" aria-label="Mobile"><a href="#films">Films</a><a href="#programme">Programme</a><a href="#music">Music</a><a href="#photography">Photography</a><a href="#ai">AI &amp; technology</a><a href="#services">Services</a><a href="#rentals">Rentals</a><a href="#studio">Studio</a><a href="#contact">Contact</a></nav>
+<nav class="drawer" id="drawer" aria-label="Mobile"><a href="#films">Films</a><a href="#programme">Programme</a><a href="#music">Music</a><a href="#photography">Photography</a><a href="#bimsr">Brand identity</a><a href="#ai">AI &amp; technology</a><a href="#services">Services</a><a href="#rentals">Rentals</a><a href="#studio">Studio</a><a href="#contact">Contact</a></nav>
 
 <main id="top">
 <section class="hero" id="hero" aria-label="Now showing">
@@ -530,6 +567,36 @@ dialog::backdrop{background:rgba(6,5,4,.88);backdrop-filter:blur(4px)}
  </div>
 </section>
 
+<section class="band bim" id="bimsr">
+ <div class="wrap">
+  <div class="sec-h"><div><div class="lbl">Brand identity · Healthcare and education</div><h2 class="t up">BIMSR</h2></div><p class="m">Crest, colour and a uniform system for the Birsa Institute of Medical Sciences and Research in Khunti, Jharkhand.</p></div>
+  <figure class="bim-hero cine"><img class="dev-img" src="https://www.bimsr.com/img/homepage/college.jpg" alt="The BIMSR college building" loading="lazy" referrerpolicy="no-referrer"><figcaption>The college, Khunti</figcaption></figure>
+  <div class="bim-facts"><div><span>Client</span><b>Birsa Institute of Medical Sciences and Research</b></div><div><span>Scope</span><b>Crest, colour system, apparel and uniforms</b></div><div><span>Applications</span><b>Signage, reception, campaigns</b></div><div><span>Design</span><b>Studio 04AM</b></div></div>
+
+  <div class="bim-h"><h3 class="t up">The crest</h3><p class="m" style="margin:0">Tap a crest to see it full size.</p></div>
+  <div class="crests" id="crests"></div>
+  <div class="motto"><q lang="sa">शतायुर्वै पुरुषः</q><p>The rod of Asclepius rises from an open book under a sunrise arch, held by the institute’s full name and framed in laurels. The Sanskrit line, on a life of a hundred years, sets the promise of the place: care that adds years and learning that lasts. The crest runs in warm brown or a quiet grey, and reverses to white.</p></div>
+
+  <div class="bim-h"><h3 class="t up">Colour</h3><p class="m" style="margin:0">Tap a swatch to copy its hex.</p></div>
+  <div class="sw" id="sw"></div>
+  <div class="sw tint" id="sw2" style="margin-top:10px"></div>
+
+  <div class="bim-h"><h3 class="t up">In the world</h3></div>
+  <div class="world">
+   <figure class="cine" style="aspect-ratio:3/2"><img class="dev-img" src="https://www.bimsr.com/img/homepage/Hospital%20Reception.jpg" alt="The BIMSR crest on the hospital reception wall" loading="lazy" referrerpolicy="no-referrer"><figcaption>Reception wall</figcaption></figure>
+   <div class="col"><figure class="cine" style="aspect-ratio:16/9"><img class="dev-img" src="https://www.bimsr.com/img/homepage/HOSPITAL.jpg" alt="The BIMSR hospital building with its signage" loading="lazy" referrerpolicy="no-referrer"><figcaption>Hospital signage</figcaption></figure><figure class="cine" style="aspect-ratio:16/9"><img class="dev-img" src="https://www.bimsr.com/img/homepage/HP_03_MV.jpg.jpeg" alt="BIMSR campaign poster, Designed to inspire, built to heal" loading="lazy" referrerpolicy="no-referrer" style="object-position:center 30%"><figcaption>Campaign, Built to heal</figcaption></figure></div>
+  </div>
+
+  <div class="bim-h"><h3 class="t up">Apparel and uniforms</h3></div>
+  <div class="uni">
+   <div><p class="m" style="margin:0">Every role on campus reads at a glance. Students, staff, Group D staff and patients each get a colour family, with a primary colour for the top and a deeper shade for the bottom, blazer or cardigan.</p>
+    <ul><li><b>Students</b><span>ANM, GNM, Pharmacy and Nursing in soft clay, green, aqua and rose</span></li><li><b>Doctors</b><span>Clinical blue, with teal for scrubs</span></li><li><b>Admin and staff</b><span>Sky blues over charcoal</span></li><li><b>Group D staff</b><span>Mauve, maroon, grey and charcoal by department</span></li><li><b>Patients</b><span>Peach, lilac and teal, with matching dot prints</span></li><li><b>Patterns</b><span>Bengal stripes, hairline stripes and micro dots</span></li></ul>
+   </div>
+   <button data-g="bim" data-i="4" aria-label="Open the BIMSR uniform colour system"><img class="dev-img" src="a/bim-uniforms.webp" alt="BIMSR apparel and uniform colour system by role" loading="lazy" width="1400" height="1980"></button>
+  </div>
+ </div>
+</section>
+
 <section class="band grainy" id="ai" style="background:var(--night)">
  <div class="wrap">
   <div class="sec-h"><div><div class="lbl" style="color:var(--acc)">AI and technology</div><h2 class="t up">Human direction, new tools</h2></div><p class="m">A director’s eye paired with AI for development, live systems for the stage, and automation that lets a small team ship more.</p></div>
@@ -647,7 +714,17 @@ const SET=[['a/set-arri.webp','Camera operator on an ARRI rig'],['a/set-tree.web
 $('#sheet').innerHTML=SET.map((s,i)=>`<figure class="cine" data-g="set" data-i="${i}" role="button" tabindex="0" aria-label="Open ${esc(s[1])}"><img class="dev-img" src="${s[0]}" alt="${esc(s[1])}" loading="lazy"></figure>`).join('');
 const PRT=[['a/portrait-1.webp','Portrait in ivory satin, seated'],['a/portrait-2.webp','Portrait in ivory satin, the bow'],['a/portrait-3.webp','Portrait in red, on a stool']];
 $('#prt').innerHTML=PRT.map((s,i)=>`<button data-g="prt" data-i="${i}" aria-label="Open portrait ${i+1}"><img class="dev-img" src="${s[0]}" alt="${esc(s[1])}" loading="lazy"></button>`).join('');
-const G={set:SET,prt:PRT},lb=$('#lb'),lbi=$('#lb-i');let lg='set',li=0;
+
+/* BIMSR crests, swatches */
+const BIM=[['a/bim-crest-brown.webp','BIMSR crest in brown on white'],['a/bim-crest-onbrown.webp','BIMSR crest reversed on brown'],['a/bim-crest-grey.webp','BIMSR crest in grey on white'],['a/bim-crest-ongrey.webp','BIMSR crest reversed on grey'],['a/bim-uniforms.webp','BIMSR apparel and uniform colour system']];
+$('#crests').innerHTML=BIM.slice(0,4).map((c,i)=>`<button data-g="bim" data-i="${i}" aria-label="Open ${esc(c[1])}"><img src="${c[0]}" alt="${esc(c[1])}" loading="lazy"></button>`).join('');
+const SW=[['#206A99','Primary blue','#fff'],['#05737A','Teal','#fff'],['#5B555C','Slate','#fff'],['#9A765E','Crest brown','#fff'],['#000000','Black','#fff']];
+const SW2=[['#95B5C9','Mist blue','#14110f'],['#B4CFCF','Sea glass','#14110f'],['#BFB6B4','Stone','#14110f'],['#F5F5F5','Off white','#14110f'],['#FFFFFF','White','#14110f']];
+const swHTML=a=>a.map(c=>`<button style="background:${c[0]};color:${c[2]}" data-hex="${c[0]}" aria-label="Copy ${c[1]} ${c[0]}">${c[1]}<span>${c[0]}</span></button>`).join('');
+$('#sw').innerHTML=swHTML(SW);$('#sw2').innerHTML=swHTML(SW2);
+const toast=$('#toast');let tt;
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-hex]');if(!b)return;const h=b.dataset.hex;try{await navigator.clipboard.writeText(h);toast.textContent=h+' copied'}catch(err){toast.textContent=h}toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1600)});
+const G={set:SET,prt:PRT,bim:BIM},lb=$('#lb'),lbi=$('#lb-i');let lg='set',li=0;
 function lbShow(){const s=G[lg][li];lbi.src=s[0];lbi.alt=s[1]}
 function lbOpen(g,i){lg=g;li=i;lbShow();lb.showModal()}
 document.addEventListener('click',e=>{const f=e.target.closest('[data-g]');if(f)lbOpen(f.dataset.g,+f.dataset.i)});
@@ -690,6 +767,7 @@ const P=[
  {t:'Dayjoy Podcast',y:2025,c:'Podcasts',w:'Khilesh Mahato · Dayjoy',ty:'Podcast reel',p:['#2a2414','Recognition is transformation'],d:'A podcast cut-down for Dayjoy India: Khilesh Mahato, Blue Diamond, on the power of recognition in direct selling.',href:'https://www.instagram.com/reel/DPLQa7rAVOm/',lk:'View on Instagram'},
  {t:'The Nishant Podcast',y:'—',c:'Podcasts',w:'TNP',ty:'Podcast · Episode 08',img:'a/tnp-set.webp',video:'a/tnp-reel.mp4',d:'Multicam studio sessions cut into vertical reels and full YouTube episodes.',href:'#music',lk:'See the podcast',more:[['TNP on Instagram','https://www.instagram.com/thenishantpodcast/'],['Episode: A Filmmaker’s Journey Through Documentary Cinema','https://youtu.be/pmIOF69PQ84'],['Episode: Making Everything Easy for Your Kids?','https://youtu.be/LWK5r_jGm1o']]},
  {t:'Portraits',y:'—',c:'Photography',w:'Studio sessions',ty:'Fashion and model editorials',img:'a/portrait-2.webp',d:'Model portraits and fashion editorials.',href:'#photography',lk:'Open portraits'},
+ {t:'BIMSR',y:'—',c:'Design',w:'Birsa Institute of Medical Sciences and Research',ty:'Brand identity · Crest, colour, uniforms',img:'a/bim-crest-brown.webp',d:'Crest, colour system and an apparel and uniform system for a medical college and hospital in Khunti, Jharkhand.',href:'#bimsr',lk:'See the case study'},
  {t:'Eko Dina',y:'—',c:'Design',w:'4given',ty:'Single artwork',img:'a/eko-dina.webp',d:'Single artwork for the band.'},
  {t:'Life Awards',y:'—',c:'Design',w:'Life Awards',ty:'Event poster and media',img:'a/life-awards.webp',d:'Poster design and event media.'},
  {t:'Universal Beginnings',y:'—',c:'Design',w:'Annual day',ty:'Ticket design',img:'a/tickets.webp',d:'Event and ticket design.'},
@@ -786,10 +864,10 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const all=s=>[...document.querySelectorAll(s)];
 
 /* masked title lines */
-all('.sec-h h2,.dev h2,.reel h2,.foot h2,.focus h3,.dd h3,.ws h3').forEach(h=>{h.innerHTML=`<span class="ln"><span>${h.innerHTML}</span></span>`;h.classList.add('rvm')});
+all('.sec-h h2,.dev h2,.reel h2,.foot h2,.focus h3,.dd h3,.ws h3,.bim-h h3').forEach(h=>{h.innerHTML=`<span class="ln"><span>${h.innerHTML}</span></span>`;h.classList.add('rvm')});
 
 /* staggered reveals: siblings under one parent step by 80ms */
-['.sec-h .lbl','.sec-h > :last-child:not(:first-child)','.intro .wrap > div:first-child','.intro .big','.facts > div','.laurel','.focus .credit','.syn','.focus .cta','.dl > div','.press a','.dev > div > .lbl','.dev .credit','.dev > p','.reel .now','.reel .credit','.reel .logline','.reel .cta','.dd > div','.dd-a','.pod > div','.events li','.ai3 article','.ws','.flow > div','.acc details','.tkt','.fd','.team > div','.quotes blockquote','.foot > .wrap > .lbl','.foot .syn','.foot .cta','.grid4 > div']
+['.sec-h .lbl','.sec-h > :last-child:not(:first-child)','.intro .wrap > div:first-child','.intro .big','.facts > div','.laurel','.focus .credit','.syn','.focus .cta','.dl > div','.press a','.dev > div > .lbl','.dev .credit','.dev > p','.reel .now','.reel .credit','.reel .logline','.reel .cta','.dd > div','.dd-a','.pod > div','.events li','.ai3 article','.ws','.flow > div','.acc details','.tkt','.fd','.team > div','.quotes blockquote','.foot > .wrap > .lbl','.foot .syn','.foot .cta','.grid4 > div','.bim-facts > div','.crests button','.motto > *','.sw button','.world figure','.uni > *']
  .forEach(sel=>{const seen=new Map();all(sel).forEach(el=>{if(el.classList.contains('rv'))return;const k=el.parentNode,n=seen.get(k)||0;seen.set(k,n+1);el.classList.add('rv');el.style.setProperty('--d',Math.min(n*.08,.56)+'s')})});
 
 /* count-up figures */
@@ -813,6 +891,8 @@ reg('.sheet figure img','img',5);
 reg('.pod figure img','img',5);
 reg('.fd .ph img','img',6);
 reg('.prt img','img',5);
+reg('.bim-hero img','img',6);
+reg('.world figure img','img',5);
 reg('.reel video','img',8);
 reg('.sec-h h2','x',i=>i%2?-38:38);
 reg('.dev h2','x',i=>i%2?32:-32);
