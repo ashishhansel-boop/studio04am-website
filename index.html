@@ -679,8 +679,8 @@ figcaption{padding:5px 10px;border-radius:999px;background:rgba(10,9,8,.66);back
   <div class="dev" style="margin-bottom:18px"><div><div class="lbl">Healthcare · Brand and campaigns</div><h3 class="t up kd-h">BIMSR</h3><p class="credit">Birsa Institute of Medical Sciences and Research · Brand identity, radio, admissions, flyers and posters</p></div></div>
   <div class="bimg3">
    <button class="bim-t" data-g="bim" data-i="0" aria-label="Open the BIMSR brand identity board"><img src="a/bim-board.webp" alt="BIMSR brand identity board: crest, uniform colours, palette" loading="lazy"><span>Brand identity</span></button>
-   <button class="bim-t" data-g="bim" data-i="1" aria-label="Open the BIMSR admissions campaign"><img src="a/bimsr-admissions.webp" alt="BIMSR admissions campaign: hoarding and English and Hindi flyers" loading="lazy"><span>Admissions campaign</span></button>
-   <button class="bim-t" data-g="bim" data-i="2" aria-label="Open the BIMSR flyers and posters"><img src="a/bimsr-opd.webp" alt="BIMSR OPD hoarding and English and Hindi flyers" loading="lazy"><span>Flyers and posters</span></button>
+   <button class="bim-t" data-g="bim" data-i="1" aria-label="Open the BIMSR admissions campaign"><img src="a/bimsr-admissions.webp?v=2" alt="BIMSR Jharkhand hoarding with English and Hindi admissions flyers" loading="lazy"><span>Admissions campaign</span></button>
+   <button class="bim-t" data-g="bim" data-i="2" aria-label="Open the BIMSR flyers and posters"><img src="a/bimsr-opd.webp?v=2" alt="BIMSR OPD flyers in English and Hindi" loading="lazy"><span>Flyers and posters</span></button>
   </div>
   <aside class="jbox" aria-label="BIMSR radio campaign jingles">
    <div class="jb-h"><span class="jb-eq" aria-hidden="true"><i></i><i></i><i></i></span><div><b>Radio campaign</b><small>Hindi jingles</small></div></div>
@@ -806,7 +806,7 @@ const PRT=[['a/portrait-1.webp','Portrait in ivory satin, seated'],['a/portrait-
 if($('#prt'))$('#prt').innerHTML=PRT.map((s,i)=>`<button data-g="prt" data-i="${i}" aria-label="Open portrait ${i+1}"><img class="dev-img" src="${s[0]}" alt="${esc(s[1])}" loading="lazy"></button>`).join('');
 
 /* BIMSR crests, swatches */
-const BIM=[['a/bim-board.webp','BIMSR brand identity board'],['a/bimsr-admissions.webp','BIMSR admissions campaign: hoarding and flyers'],['a/bimsr-opd.webp','BIMSR OPD hoarding and flyers'],['a/bim-crest-brown.webp','BIMSR crest in brown on white'],['a/bim-crest-onbrown.webp','BIMSR crest reversed on brown'],['a/bim-crest-grey.webp','BIMSR crest in grey on white'],['a/bim-crest-ongrey.webp','BIMSR crest reversed on grey'],['a/bim-uniforms.webp','BIMSR apparel and uniform colour system']];
+const BIM=[['a/bim-board.webp','BIMSR brand identity board'],['a/bimsr-admissions.webp?v=2','BIMSR admissions campaign: hoarding and flyers'],['a/bimsr-opd.webp?v=2','BIMSR OPD hoarding and flyers'],['a/bim-crest-brown.webp','BIMSR crest in brown on white'],['a/bim-crest-onbrown.webp','BIMSR crest reversed on brown'],['a/bim-crest-grey.webp','BIMSR crest in grey on white'],['a/bim-crest-ongrey.webp','BIMSR crest reversed on grey'],['a/bim-uniforms.webp','BIMSR apparel and uniform colour system']];
 const SW=[['#206A99','Blue','#fff'],['#05737A','Teal','#fff'],['#5B555C','Slate','#fff'],['#9A765E','Brown','#fff'],['#95B5C9','Mist','#14110f'],['#BFB6B4','Stone','#14110f']];
 if($('#sw'))$('#sw').innerHTML=SW.map(c=>`<button style="background:${c[0]};color:${c[2]}" data-hex="${c[0]}" aria-label="Copy ${c[1]} ${c[0]}">${c[0]}</button>`).join('');
 if($('#crestImg')){const ci=$('#crestImg');let k=0;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(document.hidden)return;k=(k+1)%4;ci.style.opacity=0;setTimeout(()=>{$('#crestBtn').style.background=['#fff','#9a765e','#fff','#5b5b60'][k];ci.src=BIM[k][0];ci.alt=BIM[k][1];$('#crestBtn').dataset.i=k;ci.style.opacity=1},300)},2600);ci.style.transition='opacity .3s,transform 1s'}
