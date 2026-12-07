@@ -106,6 +106,7 @@ button{font:inherit;color:inherit}
 .credit{margin:18px 0 0;font-size:16px}
 .credit b{font-weight:600}
 .logline{margin:12px 0 0;max-width:560px;color:#cfc8be}
+.hero .logline{display:none}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .prog{display:grid;gap:2px}
 .pg-i{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center;padding:10px;border-radius:10px;background:rgba(12,11,10,.45);backdrop-filter:blur(6px);border:1px solid rgba(235,229,219,.08);cursor:pointer;text-align:left;transition:background .25s}
@@ -251,7 +252,7 @@ figcaption{position:absolute;left:12px;bottom:10px;font-size:13px;color:#fff;tex
 .ai3 h3{margin:0 0 12px;font-size:26px}
 .ai3 ul{margin:0;padding:0;list-style:none}
 .ai3 li{padding:9px 0;border-bottom:1px solid #1d1b19;color:#d8d1c6;font-size:15px}
-.ws{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;margin-top:72px;padding:clamp(24px,4vw,44px);border-radius:6px;background:var(--night2);border:1px solid var(--line)}
+.ws{display:grid;grid-template-columns:minmax(0,1fr);gap:48px;margin-top:72px;padding:clamp(24px,4vw,44px);border-radius:6px;background:var(--night2);border:1px solid var(--line)}
 .ws h3{margin:8px 0 0;font-size:clamp(36px,4.4vw,64px)}
 .ws ul{margin:0;padding:0;list-style:none}
 .ws li{padding:16px 0;border-bottom:1px solid var(--line)}
@@ -363,7 +364,7 @@ dialog::backdrop{background:rgba(6,5,4,.88);backdrop-filter:blur(4px)}
 .mono,.lbl{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
 .row .yr{font-family:'JetBrains Mono',monospace;font-size:12.5px}
 /* portal */
-.portal{position:relative;height:240vh;background:var(--night)}
+.portal{position:relative;height:200vh;background:var(--night)}
 .pt-stick{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
 .pt-mark{--u:min(17vmin,170px);--g:calc(var(--u)*.2);--bw:calc(var(--u)*.075);position:absolute;left:50%;top:50%;width:calc(var(--u)*2 + var(--g));height:calc(var(--u)*2 + var(--g));margin:calc((var(--u)*2 + var(--g))/-2) 0 0 calc((var(--u)*2 + var(--g))/-2);display:grid;grid-template-columns:var(--u) var(--u);grid-template-rows:var(--u) var(--u);gap:var(--g);transform-origin:calc(var(--u)*1.5 + var(--g)) calc(var(--u)/2);will-change:transform}
 .pt-mark>*{display:block;position:relative}
@@ -373,6 +374,7 @@ dialog::backdrop{background:rgba(6,5,4,.88);backdrop-filter:blur(4px)}
 .pt-shade{position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 50%,rgba(8,7,6,.15),rgba(8,7,6,.75));opacity:0}
 .pt-tr{background:var(--bone);clip-path:polygon(50% 0,100% 100%,0 100%)}
 .pt-m{background:var(--bone);clip-path:polygon(0 0,50% 38%,100% 0,100% 100%,0 100%)}
+.pt-full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;filter:brightness(.62)}
 .pt-kick{position:absolute;left:50%;top:calc(50% + min(17vmin,170px) + 7vmin);translate:-50% 0;margin:0;color:var(--mute);white-space:nowrap}
 .pt-hint{position:absolute;left:50%;bottom:28px;translate:-50% 0;color:var(--mute);animation:hint 2.4s ease-in-out infinite}
 @keyframes hint{50%{translate:-50% 6px;opacity:.5}}
@@ -391,7 +393,7 @@ dialog::backdrop{background:rgba(6,5,4,.88);backdrop-filter:blur(4px)}
 .sc span.t2{display:block;margin-top:6px;font:500 10.5px/1.2 'JetBrains Mono',monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sc:hover span.t2{color:var(--bone)}
 /* ring */
-.ring{position:relative;height:300vh;background:var(--night)}
+.ring{position:relative;height:220vh;background:var(--night)}
 .rg-stick{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(70px,10vh,110px) 0 clamp(96px,14vh,130px)}
 .rg-head{text-align:center;padding:0 6vw}
 .rg-say{margin:10px 0 0;font-size:clamp(40px,6vw,96px);line-height:1;color:var(--bone)}
@@ -402,7 +404,7 @@ dialog::backdrop{background:rgba(6,5,4,.88);backdrop-filter:blur(4px)}
 .rg-card img{width:100%;height:100%;object-fit:cover}
 .rg-card::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 .rg-cap{text-align:center;margin:0;color:var(--bone);min-height:1.4em}
-@media(max-width:760px){.ring{height:240vh}.rg-view{--per:640px}.rg-card{--cw:190px}}
+@media(max-width:760px){.ring{height:190vh}.rg-view{--per:640px}.rg-card{--cw:190px}}
 /* dock */
 .dock{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));z-index:55;translate:-50% 0;display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;background:rgba(18,16,15,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(235,229,219,.12);box-shadow:0 16px 40px rgba(0,0,0,.35);transition:opacity .4s,translate .5s cubic-bezier(.16,.84,.2,1)}
 .dock.off{opacity:0;translate:-50% 30px;pointer-events:none}
@@ -418,7 +420,7 @@ dialog::backdrop{background:rgba(6,5,4,.88);backdrop-filter:blur(4px)}
 @media(max-width:980px){.dk-links{display:none}.dk-menu{display:block}}
 .drawer{inset:auto 12px 86px 12px!important;border:1px solid var(--line);border-radius:16px;z-index:54}
 .nav .wrap{justify-content:flex-start}
-@media(prefers-reduced-motion:reduce){.portal{height:100svh}.pt-say{opacity:1;top:auto;bottom:16vh;translate:none}.pt-hint{display:none}.ring{height:auto}.rg-stick{position:relative;height:auto;min-height:100svh}.strip{animation:none}}
+@media(prefers-reduced-motion:reduce){.portal{height:160vh}.pt-hint{animation:none!important}.strip{animation:strip calc(var(--dur,80s)*1.8) linear infinite!important}.strip.rev{animation-direction:reverse!important}.rg-card{transition:none}}
 /* floating join tab */
 .join{position:fixed;right:max(2vw,16px);bottom:max(2.4vw,18px);z-index:45;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px 0 18px;border-radius:999px;background:var(--acc);color:#140c08;font:800 15px/1 'Inter Tight',sans-serif;text-transform:uppercase;letter-spacing:.02em;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .45s cubic-bezier(.16,.84,.2,1),opacity .35s,background .25s,color .25s}
 .join i{width:8px;height:8px;border-radius:50%;background:#140c08;animation:jp 2s ease-in-out infinite}
@@ -463,6 +465,7 @@ dialog::backdrop{background:rgba(6,5,4,.88);backdrop-filter:blur(4px)}
 <section class="portal" id="portal" aria-label="Studio 04AM">
  <div class="pt-stick">
   <div class="pt-mark" id="ptMark" aria-hidden="true"><i class="pt-c"></i><div class="pt-sq"><img src="a/pal-still.webp" alt="" fetchpriority="high"><b class="pt-shade"></b></div><i class="pt-tr"></i><i class="pt-m"></i></div>
+  <img class="pt-full" id="ptFull" src="a/pal-still.webp" alt="" aria-hidden="true">
   <p class="pt-kick mono" id="ptKick">Studio 04AM · Ranchi, Jharkhand · Since 2019</p>
   <p class="pt-say serif" id="ptSay">Every story deserves<br>to be told beautifully.</p>
   <span class="pt-hint mono" id="ptHint">Scroll to enter</span>
@@ -498,7 +501,7 @@ dialog::backdrop{background:rgba(6,5,4,.88);backdrop-filter:blur(4px)}
  <div class="wrap">
   <div><img class="imark" src="a/logo-icon-ink.webp" alt="" width="56" height="56" loading="lazy"><div class="lbl">Studio 04AM</div><p class="m" style="margin:8px 0 0;font-size:15px">Ranchi, Jharkhand<br>Since 2019<br>A unit of Four AM Group LLP</p></div>
   <div>
-   <p class="big">A film-first creative agency and production house from Jharkhand. We direct, shoot, cut, score and launch stories that feel warm, memorable and meaningful.</p>
+   <p class="big">A film-first production house from Jharkhand. We direct, shoot, cut and launch stories.</p>
    <div class="facts">
     <div><b>10+</b><span class="m">years of work</span></div>
     <div><b>40+</b><span class="m">brands and organisations</span></div>
@@ -520,7 +523,7 @@ dialog::backdrop{background:rgba(6,5,4,.88);backdrop-filter:blur(4px)}
 
 <section class="band grainy" id="films" style="background:var(--night)">
  <div class="wrap">
-  <div class="sec-h"><div><div class="lbl" style="color:var(--acc)">Film focus</div><h2 class="t up">Palimpsest</h2></div><p class="m">An award-winning documentary on the Santhal festival of Dasai, written, directed and edited by Shristy Marandi and produced by Studio 04AM.</p></div>
+  <div class="sec-h"><div><div class="lbl" style="color:var(--acc)">Film focus</div><h2 class="t up">Palimpsest</h2></div></div>
   <div class="focus-hero cine"><img id="still" class="dev-img" src="a/pal-elders.webp" alt="Palimpsest key art, the village elders" loading="lazy"></div>
   <div class="stills" id="stills" aria-label="Choose a still"></div>
   <div class="focus">
@@ -531,7 +534,7 @@ dialog::backdrop{background:rgba(6,5,4,.88);backdrop-filter:blur(4px)}
     </div>
     <h3 class="t up">Palimpsest</h3>
     <p class="credit">A film by <b>Shristy Marandi</b> · India · 2025 · 43 min · Santhali, English subtitles</p>
-    <p class="syn">For ten days around Durga Puja, the Kamru Guru gathers the village boys and teaches them the tribe’s knowledge: survival, healing, myth and ritual. Men dance dressed as women, the drums sound, and the Bongas are called through chant. Filmed between 2021 and 2024, Palimpsest records an oral tradition before it fades.</p>
+    <p class="syn">Ten days of Dasai: a Kamru Guru, the boys he teaches, and an oral tradition filmed before it fades.</p>
     <div class="cta"><a class="btn fill" href="https://youtu.be/N3LFCrdpmxk" target="_blank" rel="noopener">▶ Watch the showreel</a><a class="btn" href="mailto:04amproductions@gmail.com?subject=Palimpsest%20screener">Request a screener</a><a class="btn" href="https://www.instagram.com/palimpsest.film">@palimpsest.film</a></div>
    </div>
    <dl class="dl">
@@ -549,7 +552,7 @@ dialog::backdrop{background:rgba(6,5,4,.88);backdrop-filter:blur(4px)}
   </div>
 
   <div style="margin-top:clamp(72px,9vw,120px)">
-   <div class="dev"><div><div class="lbl">In development · From the recce</div><h2 class="t up" style="margin:6px 0 0;font-size:clamp(44px,6.4vw,92px)">Kaali Dhul</h2><p class="credit">Feature film · Unreleased</p></div><p class="m" style="margin:0">Scouting quarry walls, caves and a still green pit lake for where the story will be shot.</p></div>
+   <div class="dev"><div><div class="lbl">In development · From the recce</div><h2 class="t up" style="margin:6px 0 0;font-size:clamp(44px,6.4vw,92px)">Kaali Dhul</h2><p class="credit">Feature film · Unreleased</p></div></div>
    <div class="duo">
     <figure class="cine" style="aspect-ratio:4/3"><img class="dev-img" src="a/kd-frame.webp" alt="Viewfinder frame test over a quarry lake" loading="lazy"><figcaption>Frame test, 16 mm</figcaption></figure>
     <div class="col"><figure class="cine" style="aspect-ratio:3/2"><img class="dev-img" src="a/kd-cave.webp" alt="The recce team inside a cave" loading="lazy"><figcaption>Inside the cave</figcaption></figure><figure class="cine" style="aspect-ratio:3/2"><img class="dev-img" src="a/kd-ridge.webp" alt="The team on a ridge above the lake" loading="lazy"><figcaption>Above the lake</figcaption></figure></div>
@@ -557,7 +560,7 @@ dialog::backdrop{background:rgba(6,5,4,.88);backdrop-filter:blur(4px)}
   </div>
 
   <div style="margin-top:clamp(72px,9vw,120px)">
-   <div class="dev"><div><div class="lbl">Feature film · On set</div><h2 class="t up" style="margin:6px 0 0;font-size:clamp(44px,6.4vw,92px)">On Set</h2><p class="credit">Script supervision and line production by <b>Shristy Marandi</b></p></div><p class="m" style="margin:0">Monsoon days and village sets, kept on page and on schedule. Tap a frame to open it.</p></div>
+   <div class="dev"><div><div class="lbl">Feature film · On set</div><h2 class="t up" style="margin:6px 0 0;font-size:clamp(44px,6.4vw,92px)">On Set</h2><p class="credit">Script supervision and line production by <b>Shristy Marandi</b></p></div></div>
    <div class="sheet" id="sheet"></div>
   </div>
  </div>
@@ -565,7 +568,7 @@ dialog::backdrop{background:rgba(6,5,4,.88);backdrop-filter:blur(4px)}
 
 <section class="band paper" id="programme">
  <div class="wrap">
-  <div class="sec-h"><div><div class="lbl">The programme</div><h2 class="t up">All the work</h2></div><p class="m">Every film, music video, campaign and session in one listing. Hover for a frame, open any title for credits.</p></div>
+  <div class="sec-h"><div><div class="lbl">The programme</div><h2 class="t up">All the work</h2></div></div>
   <div class="tools">
    <div class="chips" id="chips"></div>
    <div class="view"><span class="count m" id="count"></span><button class="chip" id="vList" aria-pressed="true">List</button><button class="chip" id="vGrid" aria-pressed="false">Posters</button></div>
@@ -590,22 +593,22 @@ dialog::backdrop{background:rgba(6,5,4,.88);backdrop-filter:blur(4px)}
 
 <section class="band" id="music" style="background:var(--night)">
  <div class="wrap">
-  <div class="sec-h"><div><div class="lbl">Music, live and podcasts</div><h2 class="t up">Sound &amp; stage</h2></div><p class="m">Music videos, concert production, worship tours and studio podcasts, captured multicam and cut for every screen.</p></div>
+  <div class="sec-h"><div><div class="lbl">Music, live and podcasts</div><h2 class="t up">Sound &amp; stage</h2></div></div>
   <div class="dd">
    <a class="dd-a grainy cine" href="https://youtu.be/h5jfmhSesf8"><span class="m" style="color:#f1d9e2">Music video · Santhali · 2024</span><b>Dinam Din</b><span class="play"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i>Watch on YouTube</span></a>
    <div>
     <div class="lbl">Featured · Echo Jharkhand × Studio 04AM</div>
     <h3 class="t up" style="margin:10px 0 0;font-size:clamp(40px,4.6vw,64px)">Dinam Din</h3>
     <p class="credit">A film by <b>Shristy Marandi</b> · sung by Annu Alphonsa Kisku</p>
-    <p class="m" style="margin:12px 0 0">A story of love, rhythm and everything in between, starring Annu Alphonsa Kisku and Suman Stalon Guria.</p>
+    
     <div class="stat"><div><b>1.1M+</b><span class="m">views on YouTube</span></div><div><b>15K+</b><span class="m">likes</span></div></div>
     <dl class="mini"><div><dt>Cinematography</dt><dd>Ashish Hansel Besra</dd></div><div><dt>Edit and colour</dt><dd>Shristy Marandi</dd></div><div><dt>Music</dt><dd>Leonard Hansda, Tom Murmu</dd></div><div><dt>Label</dt><dd>Echo Jharkhand</dd></div></dl>
    </div>
   </div>
   <div class="pod">
    <div class="vert cine"><video id="tnpv" src="a/tnp-reel.mp4" poster="a/tnp-poster.webp" muted loop playsinline preload="none" aria-label="The Nishant Podcast, episode 8 reel"></video><button class="snd" id="tnpSnd">Sound on</button></div>
-   <div><figure class="cine" style="aspect-ratio:3/2"><img class="dev-img" src="a/tnp-set.webp" alt="The Nishant Podcast set" loading="lazy" style="width:100%;height:100%;object-fit:cover"></figure><h3 class="t up">The Nishant Podcast</h3><p class="m" style="margin:0">Multicam studio sessions, cut into vertical reels for the feed. Episode 08.</p><ul class="eps"><li><a href="https://youtu.be/pmIOF69PQ84" target="_blank" rel="noopener"><span>A Filmmaker’s Journey Through Documentary Cinema</span><em>with Anuj Kumar ↗</em></a></li><li><a href="https://youtu.be/LWK5r_jGm1o" target="_blank" rel="noopener"><span>Making Everything Easy for Your Kids? Why That’s a Mistake</span><em>Full episode ↗</em></a></li><li><a href="https://www.instagram.com/thenishantpodcast/" target="_blank" rel="noopener"><span>@thenishantpodcast</span><em>Reels on Instagram ↗</em></a></li></ul></div>
-   <div><figure class="cine" style="aspect-ratio:1"><img class="dev-img" src="a/eko-dina.webp" alt="Eko Dina single artwork for 4given" loading="lazy" style="width:100%;height:100%;object-fit:cover"></figure><h3 class="t up">Eko Dina</h3><p class="m" style="margin:0">Single artwork for 4given: Rishabh Nag, Jemima Kujur, Niraj Akash, Johanes Trible.</p></div>
+   <div><figure class="cine" style="aspect-ratio:3/2"><img class="dev-img" src="a/tnp-set.webp" alt="The Nishant Podcast set" loading="lazy" style="width:100%;height:100%;object-fit:cover"></figure><h3 class="t up">The Nishant Podcast</h3><p class="m" style="margin:0">Multicam sessions, cut for reels.</p><ul class="eps"><li><a href="https://youtu.be/pmIOF69PQ84" target="_blank" rel="noopener"><span>A Filmmaker’s Journey Through Documentary Cinema</span><em>with Anuj Kumar ↗</em></a></li><li><a href="https://youtu.be/LWK5r_jGm1o" target="_blank" rel="noopener"><span>Making Everything Easy for Your Kids? Why That’s a Mistake</span><em>Full episode ↗</em></a></li><li><a href="https://www.instagram.com/thenishantpodcast/" target="_blank" rel="noopener"><span>@thenishantpodcast</span><em>Reels on Instagram ↗</em></a></li></ul></div>
+   <div><figure class="cine" style="aspect-ratio:1"><img class="dev-img" src="a/eko-dina.webp" alt="Eko Dina single artwork for 4given" loading="lazy" style="width:100%;height:100%;object-fit:cover"></figure><h3 class="t up">Eko Dina</h3><p class="m" style="margin:0">Single artwork for 4given.</p></div>
   </div>
   <div class="events"><div class="lbl" style="margin:20px 0 6px">Events, tours and conferences</div><ul>
    <li><b>Life Awards</b><span>Event media and technical planning</span><em>2023 – 2025</em></li>
@@ -619,14 +622,14 @@ dialog::backdrop{background:rgba(6,5,4,.88);backdrop-filter:blur(4px)}
 
 <section class="band paper" id="photography">
  <div class="wrap">
-  <div class="sec-h"><div><div class="lbl">Photography</div><h2 class="t up">Portraits</h2></div><p class="m">Model portraits and fashion editorials, styled, lit and shot by the 04AM team.</p></div>
+  <div class="sec-h"><div><div class="lbl">Photography</div><h2 class="t up">Portraits</h2></div></div>
   <div class="prt" id="prt"></div>
  </div>
 </section>
 
 <section class="band bim" id="bimsr">
  <div class="wrap">
-  <div class="sec-h"><div><div class="lbl">Brand identity · BIMSR</div><h2 class="t up">Birsa Institute</h2></div><p class="m">Crest, colour and uniforms for a medical college and hospital in Khunti, Jharkhand.</p></div>
+  <div class="sec-h"><div><div class="lbl">Brand identity · BIMSR</div><h2 class="t up">Birsa Institute</h2></div></div>
   <div class="bimg">
    <button class="bi bi-photo cine" data-g="bim" data-i="0" aria-label="Open the crest on the reception wall"><img class="dev-img" src="https://www.bimsr.com/img/homepage/Hospital%20Reception.jpg" alt="The BIMSR crest on the hospital reception wall" loading="lazy" referrerpolicy="no-referrer"><span>In use · Reception</span></button>
    <button class="bi bi-crest" id="crestBtn" data-g="bim" data-i="1" aria-label="Open the BIMSR crest"><img id="crestImg" src="a/bim-crest-brown.webp" alt="BIMSR crest" loading="lazy"><span>Crest · 4 versions</span></button>
@@ -638,28 +641,27 @@ dialog::backdrop{background:rgba(6,5,4,.88);backdrop-filter:blur(4px)}
 
 <section class="band grainy" id="ai" style="background:var(--night)">
  <div class="wrap">
-  <div class="sec-h"><div><div class="lbl" style="color:var(--acc)">AI and technology</div><h2 class="t up">Human direction, new tools</h2></div><p class="m">A director’s eye paired with AI for development, live systems for the stage, and automation that lets a small team ship more.</p></div>
+  <div class="sec-h"><div><div class="lbl" style="color:var(--acc)">AI and technology</div><h2 class="t up">Human direction, new tools</h2></div></div>
   <div class="ai3">
-   <article><h3 class="t up">AI filmmaking</h3><ul><li>Storyboards and shot planning</li><li>Character continuity</li><li>Scene and look development</li><li>Image-to-video workflows</li><li>AI films</li></ul></article>
-   <article><h3 class="t up">Live systems</h3><ul><li>Multicam switching and livestreams</li><li>ProPresenter and Ableton show control</li><li>One-trigger audio and visual playback</li><li>LED and lighting coordination</li><li>Concert coverage design</li></ul></article>
-   <article><h3 class="t up">For organisations</h3><ul><li>Websites and digital platforms</li><li>Campaign and content systems</li><li>Ticketing and fundraising videos</li><li>Client workflow automation</li><li>AI agents for small teams</li></ul></article>
+   <article><h3 class="t up">AI filmmaking</h3><ul><li>Storyboards and shot planning</li><li>Character continuity</li><li>Scene and look development</li></ul></article>
+   <article><h3 class="t up">Live systems</h3><ul><li>Multicam switching and livestreams</li><li>ProPresenter and Ableton show control</li><li>One-trigger audio and visual playback</li></ul></article>
+   <article><h3 class="t up">For organisations</h3><ul><li>Websites and digital platforms</li><li>Campaign and content systems</li><li>Ticketing and fundraising videos</li></ul></article>
   </div>
   <div class="ws">
-   <div><div class="now" style="margin:0">Now booking · Online · 6 hours</div><h3 class="t up">AI Media &amp; Missions</h3><p class="credit">Led by <b>Ashish Hansel Besra</b></p><p class="m">A hands-on day for churches, NGOs and mission teams: live AI-agent demos, websites, event ticketing and fundraising videos built in the room.</p><div class="cta"><a class="btn fill" href="mailto:04amproductions@gmail.com?subject=AI%20Media%20%26%20Missions%20booking">Book a seat</a></div></div>
-   <ul><li><b>Jaago College Bootcamp</b><span class="m">30 days of filmmaking, music production and songwriting, learnt by making</span></li><li><b>ALC School of Worship &amp; Media</b><span class="m">Filmmaking as mission, social media, Final Cut Pro</span></li><li><b>150+ students mentored</b><span class="m">Hands-on media production training</span></li></ul>
+   <div><div class="now" style="margin:0">Now booking · Online · 6 hours</div><h3 class="t up">AI Media &amp; Missions</h3><p class="credit">Led by <b>Ashish Hansel Besra</b></p><p class="m">Live AI-agent demos, websites and fundraising videos, built in the room.</p><div class="cta"><a class="btn fill" href="mailto:04amproductions@gmail.com?subject=AI%20Media%20%26%20Missions%20booking">Book a seat</a></div></div>
   </div>
  </div>
 </section>
 
 <section class="band paper" id="services">
  <div class="wrap">
-  <div class="sec-h"><div><div class="lbl">Services</div><h2 class="t up">How we work</h2></div><p class="m">From the first conversation to the launch, in house.</p></div>
+  <div class="sec-h"><div><div class="lbl">Services</div><h2 class="t up">How we work</h2></div></div>
   <div class="flow">
-   <div><b>Listen</b><h4>Brief</h4><p>Your goal, your audience, your voice.</p></div>
-   <div><b>Story</b><h4>Concept</h4><p>Script, moodboard and a plan that fits the budget.</p></div>
-   <div><b>Shoot</b><h4>Production</h4><p>Crew, cameras, lights, sound and locations.</p></div>
-   <div><b>Finish</b><h4>Post</h4><p>Edit, colour, music and sound design.</p></div>
-   <div><b>Launch</b><h4>Release</h4><p>Cut-downs, social, PR and campaigns.</p></div>
+   <div><b>Listen</b><h4>Brief</h4></div>
+   <div><b>Story</b><h4>Concept</h4></div>
+   <div><b>Shoot</b><h4>Production</h4></div>
+   <div><b>Finish</b><h4>Post</h4></div>
+   <div><b>Launch</b><h4>Release</h4></div>
   </div>
   <div class="acc" id="acc"></div>
  </div>
@@ -675,10 +677,10 @@ dialog::backdrop{background:rgba(6,5,4,.88);backdrop-filter:blur(4px)}
 
 <section class="band" id="studio" style="background:var(--paper);color:var(--ink);border-top:1px solid var(--pline)">
  <div class="wrap">
-  <div class="sec-h"><div><div class="lbl">The studio</div><h2 class="t up">Two founders, one crew</h2></div><p class="m">Founded in 2019 in Ranchi, rooted in Jharkhand.</p></div>
+  <div class="sec-h"><div><div class="lbl">The studio</div><h2 class="t up">Two founders, one crew</h2></div></div>
   <div class="duo2">
-   <article class="fd"><div class="lbl">Co-founder, creative director</div><h3 class="t up">Shristy Marandi</h3><p>Filmmaker, creative director and cultural advocate from the Santhal community, trained in Visual Communication at St. Joseph’s University, Bengaluru. More than eight years across films, advertising, documentaries and music videos, starting as assistant director, production assistant and editor for Amazon, Flipkart, Myntra, Unacademy, Xiaomi, Nova IVF and Titan, and on the award-winning documentary The Unsung. Director of Palimpsest. She works within the community on language and literacy, digital awareness and oral documentation, and is developing a coffee table book on rural tribal life.</p><div class="lnk"><a href="https://www.instagram.com/p/DUqMlxBEwbi/" target="_blank" rel="noopener">Tribal Design Forum talk ↗</a><a href="https://www.instagram.com/ek.shristy">Instagram ↗</a><a href="https://www.instagram.com/s/aGlnaGxpZ2h0OjE4Mjg5OTY2NjU0MjY0ODUx?story_media_id=3688638041960440055">More sets ↗</a></div></article>
-   <article class="fd"><div class="lbl">Co-founder, executive producer</div><h3 class="t up">Ashish Hansel Besra</h3><p>Cinematographer and producer with nine years in audio-visual work. University topper in Mass Communication at Ranchi University, Media Head at Jaago Music from 2016 to 2020, and selected for YouTube NextUp for Artists 2019 as a duo with Tom Murmu.</p><div class="lnk"><a href="https://www.instagram.com/ashishhansel">Instagram ↗</a><a href="https://blog.google/intl/en-in/products/platforms/introducing-first-ever-class-of-2019/">YouTube NextUp 2019 ↗</a></div></article>
+   <article class="fd"><div class="lbl">Co-founder, creative director</div><h3 class="t up">Shristy Marandi</h3><p>Filmmaker and creative director from the Santhal community. Director of Palimpsest.</p><div class="lnk"><a href="https://www.instagram.com/p/DUqMlxBEwbi/" target="_blank" rel="noopener">Tribal Design Forum talk ↗</a><a href="https://www.instagram.com/ek.shristy">Instagram ↗</a><a href="https://www.instagram.com/s/aGlnaGxpZ2h0OjE4Mjg5OTY2NjU0MjY0ODUx?story_media_id=3688638041960440055">More sets ↗</a></div></article>
+   <article class="fd"><div class="lbl">Co-founder, executive producer</div><h3 class="t up">Ashish Hansel Besra</h3><p>Cinematographer and producer. YouTube NextUp 2019, with Tom Murmu.</p><div class="lnk"><a href="https://www.instagram.com/ashishhansel">Instagram ↗</a><a href="https://blog.google/intl/en-in/products/platforms/introducing-first-ever-class-of-2019/">YouTube NextUp 2019 ↗</a></div></article>
   </div>
   <div class="team"><div><span>Director</span><b>Shristy Marandi</b></div><div><span>Executive producer</span><b>Ashish Hansel Besra</b></div></div>
   <div class="quotes" id="quotes"></div>
@@ -692,7 +694,7 @@ dialog::backdrop{background:rgba(6,5,4,.88);backdrop-filter:blur(4px)}
   <img class="flogo rv" src="a/logo-foot.webp?v=2" alt="Studio 04AM" width="225" height="158" loading="lazy">
   <div class="lbl" style="color:var(--acc)">Contact</div>
   <h2 class="t up" style="margin-top:10px">Every story deserves to be told beautifully.</h2>
-  <p class="syn" style="max-width:620px">Let us help you tell yours.</p>
+  
   <div class="cta"><a class="btn fill" href="mailto:04amproductions@gmail.com?subject=Project%20enquiry">04amproductions@gmail.com</a><button class="copy" id="copy">Copy email</button></div>
   <div class="grid4">
    <div><div class="lbl">Studio</div>1st Floor, opposite Moon Enclave<br>Siromtoli, Ranchi, Jharkhand<br><span class="m">Opens 11 AM</span></div>
@@ -834,7 +836,7 @@ render();
 
 /* ring of stills */
 const RING=P.map((x,i)=>[x,i]).filter(([x])=>x.img&&x.c!=='Design').slice(0,16);
-$('#rgStage').innerHTML=RING.map(([x,i],k)=>`<button class="rg-card" data-p="${i}" data-k="${k}" aria-label="Open ${esc(x.t)}"><img src="${x.img}" alt="" loading="lazy"></button>`).join('');
+$('#rgStage').innerHTML=RING.map(([x,i],k)=>`<button class="rg-card" data-p="${i}" data-k="${k}" aria-label="Open ${esc(x.t)}"><img src="${x.img}" alt="" decoding="async"></button>`).join('');
 const rgCards=[...document.querySelectorAll('.rg-card')];
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;[...$('#chips').children].forEach(c=>c.setAttribute('aria-pressed',c===b));render()});
 function setMode(m){mode=m;$('#list').hidden=m!=='list';$('#grid').hidden=m!=='grid';$('#vList').setAttribute('aria-pressed',m==='list');$('#vGrid').setAttribute('aria-pressed',m==='grid');try{localStorage.setItem('04am-view',m)}catch(e){}}
@@ -870,7 +872,7 @@ const SV=[
  ['Design and brand','Identity and art direction from posters and key art to merchandise and the website.',['Brand strategy','Visual identity','Art direction','Graphic design','Posters and key art','Album artwork','Event and ticket design','Merchandise design','Website design','Coffee table books']],
  ['Social, PR and campaigns','Campaigns that reach people where they are, for brands, causes and public bodies.',['Social media management','Content creation','Digital marketing','Campaign planning','Copywriting','Influencer outreach','Community building','Public relations','Political campaigns','Creative consultancy','Workshops and courses','Cultural documentation']]
 ];
-$('#acc').innerHTML=SV.map((s,i)=>`<details${i?'':' open'}><summary><span>${s[0]}</span><i aria-hidden="true">+</i></summary><div class="body"><p>${s[1]}</p><ul>${s[2].map(x=>`<li>${x}</li>`).join('')}</ul></div></details>`).join('');
+$('#acc').innerHTML=SV.map(s=>`<details><summary><span>${s[0]}</span><i aria-hidden="true">+</i></summary><div class="body" style="grid-template-columns:minmax(0,1fr)"><ul>${s[2].map(x=>`<li>${x}</li>`).join('')}</ul></div></details>`).join('');
 
 /* offers */
 const OF=[['Cinema','Sony FX3','Extra batteries, 240GB CFexpress card, monitoring, XLR handle','₹3,500','',1],['Stills and video','Canon R3','15–35mm, 50mm f/1.8, 70–200mm, extra batteries','₹6,000',''],['Mirrorless','Sony A7 III','Body, ready to shoot','₹2,000','/ day'],['Creators','Vlogging kit','Sony a6500, DJI Mic, GoPro, on-camera light, tripod','₹3,000',''],['Live','ATEM Mini Pro','4-channel switcher, director’s monitor, HDMI cables','₹3,500',''],['Studio','Podcast studio','Full set and equipment, make-up room, guest lounge','₹9,999','/ 4 hrs',1],['Audio','Your song, produced','Production, mixing and mastering','₹25,000','']];
@@ -882,7 +884,7 @@ $('#oPrev').onclick=()=>offers.scrollBy({left:-step(),behavior:'smooth'});
 offers.addEventListener('keydown',e=>{if(e.key==='ArrowRight')offers.scrollBy({left:step(),behavior:'smooth'});if(e.key==='ArrowLeft')offers.scrollBy({left:-step(),behavior:'smooth'})});
 
 /* quotes + clients */
-const Q=[['This studio truly delivers when it comes to creativity. The customer service is great.','Maria Manila Tudu'],['Thank you for bringing my vision to life. Your talent behind the camera is truly impressive!','Anisha Martha'],['They delivered the work exactly as I had envisioned—and honestly, even exceeded my expectations.','Elina Kachhap, merchandise video']];
+const Q=[['Thank you for bringing my vision to life. Your talent behind the camera is truly impressive!','Anisha Martha'],['They delivered the work exactly as I had envisioned—and honestly, even exceeded my expectations.','Elina Kachhap, merchandise video']];
 $('#quotes').innerHTML=Q.map(q=>`<blockquote><q>${esc(q[0])}</q><cite>${esc(q[1])} · Google review</cite></blockquote>`).join('');
 $('#clients').innerHTML='Amazon|Flipkart|Myntra|Microsoft|Xiaomi|Unacademy|Prestige Group|Titan|Reebok|Timex|Van Heusen|United Colors of Benetton|Wrogn|Welspun|Cleartrip|BankBazaar|Nova IVF|TLC India|YouTube India|MyGov India|Tata|Jharkhand Khadi|Jaago Music|Sheldon Bangera|Tom Murmu|Joseph Brothers & Crew|Echo Jharkhand|Covenant Music|Nemha Valley Foundation|Dayjoy India|APLUSB Decor|The Nishant Podcast|4given|Livdemy|Bloom|ESMPA|Saagen Ventures'.split('|').map(c=>`<div>${esc(c)}</div>`).join('');
 
@@ -971,6 +973,13 @@ function portalF(y){
  hdr.classList.toggle('hide',p<.98&&y<ptTop+ptLen);
  dock.classList.toggle('off',y<ptTop+ptLen*.95);
 }
+function portalSoft(y){
+ const p=clamp((y-ptTop)/ptLen),t=clamp((p-.15)/.45);
+ ptMark.style.transform='';ptMark.style.opacity=1-t;$('#ptFull').style.opacity=t;
+ ptKick.style.opacity=ptHint.style.opacity=1-clamp(p/.12);
+ const k=clamp((p-.5)/.25);ptSay.style.opacity=k;ptSay.style.translate='0 -50%';
+ hdr.classList.toggle('hide',y<ptTop+ptLen);dock.classList.toggle('off',y<ptTop+ptLen*.95);
+}
 function ringF(y){
  const p=clamp((y-rgTop+vh*.6)/(rgLen+vh*.6));
  const mob=vw<761,R=mob?430:1000,step=360/rgCards.length,rot=-p*300;
@@ -984,7 +993,7 @@ function frame(){
  ticking=false;const y=scrollY;
  nav.classList.toggle('solid',y>40);
  sbar.style.setProperty('--sp',(y/docH).toFixed(4));
- if(reduce){portalF(ptTop+ptLen);ringF(rgTop);return}
+ if(reduce){portalSoft(y);ringF(y);return}
  portalF(y);ringF(y);
  const yh=Math.max(0,y-heroTop);
  if(y<heroTop+vh*1.3){
