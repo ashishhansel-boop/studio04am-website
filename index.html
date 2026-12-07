@@ -473,7 +473,7 @@ dialog::backdrop{background:rgba(6,5,4,.88);backdrop-filter:blur(4px)}
   </div>
 
   <div style="margin-top:clamp(72px,9vw,120px)">
-   <div class="dev"><div><div class="lbl">In development · From the recce</div><h2 class="t up" style="margin:6px 0 0;font-size:clamp(44px,6.4vw,92px)">Kaali Dhul</h2><p class="credit">A film by <b>Tribal Cinema of India</b> · Unreleased</p></div><p class="m" style="margin:0">Scouting quarry walls, caves and a still green pit lake for where the story will be shot.</p></div>
+   <div class="dev"><div><div class="lbl">In development · From the recce</div><h2 class="t up" style="margin:6px 0 0;font-size:clamp(44px,6.4vw,92px)">Kaali Dhul</h2><p class="credit">Feature film · Unreleased</p></div><p class="m" style="margin:0">Scouting quarry walls, caves and a still green pit lake for where the story will be shot.</p></div>
    <div class="duo">
     <figure class="cine" style="aspect-ratio:4/3"><img class="dev-img" src="a/kd-frame.webp" alt="Viewfinder frame test over a quarry lake" loading="lazy"><figcaption>Frame test, 16 mm</figcaption></figure>
     <div class="col"><figure class="cine" style="aspect-ratio:3/2"><img class="dev-img" src="a/kd-cave.webp" alt="The recce team inside a cave" loading="lazy"><figcaption>Inside the cave</figcaption></figure><figure class="cine" style="aspect-ratio:3/2"><img class="dev-img" src="a/kd-ridge.webp" alt="The team on a ridge above the lake" loading="lazy"><figcaption>Above the lake</figcaption></figure></div>
@@ -643,7 +643,7 @@ const SLIDES=[
  {k:'Now showing · Documentary',t:'Palimpsest',c:'A film by <b>Shristy Marandi</b> · India · 2025 · 43 min',l:'Inside Dasai, a Santhal festival of drums, trance and inherited stories that are slowly being forgotten.',go:'#films',go2:'See the film',th:'a/pal-still.webp',s:'Documentary · 2025'},
  {k:'Now playing · Brand film',t:'APLUSB Decor',c:'Produced by <b>Studio 04AM</b> · 60 sec',l:'Two flatmates, two empty frames and a living room that slowly becomes theirs.',go:'#aplusb',go2:'Watch the film',th:'a/aplusb.webp',s:'Commercial'},
  {k:'On set · Feature film',t:'On Set',c:'Script supervision and line production by <b>Shristy Marandi</b>',l:'Monsoon days and village sets, kept on page and on schedule.',go:'#sheet',go2:'See the set',th:'a/set-arri.webp',s:'Behind the scenes'},
- {k:'In development · Tribal Cinema of India',t:'Kaali Dhul',c:'From the recce · Unreleased',l:'Quarry walls, caves and a still green pit lake, scouted for the shoot.',go:'#films',go2:'See the recce',th:'a/kd-frame.webp',s:'In development'}
+ {k:'In development · Feature film',t:'Kaali Dhul',c:'From the recce · Unreleased',l:'Quarry walls, caves and a still green pit lake, scouted for the shoot.',go:'#films',go2:'See the recce',th:'a/kd-frame.webp',s:'In development'}
 ];
 const prog=$('#prog'),hero=$('#hero');
 prog.innerHTML=SLIDES.map((x,i)=>`<button class="pg-i${i?'':' on'}" role="tab" aria-selected="${!i}" data-i="${i}"><img src="${x.th}" alt="" loading="lazy"><span><b>${esc(x.t)}</b><span>${esc(x.s)}</span><i></i></span></button>`).join('');
@@ -696,7 +696,7 @@ $('#lbP').onclick=()=>{li=(li-1+G[lg].length)%G[lg].length;lbShow()};
 /* programme */
 const P=[
  {t:'Palimpsest',y:2025,c:'Films',w:'Shristy Marandi',ty:'Documentary · 43 min',img:'a/pal-tree.webp',d:'Special Jury Mention, Samvaad 2025. Official Selection, Baripada 2026. Written, directed and edited by Shristy Marandi; produced by Studio 04AM.',href:'https://youtu.be/N3LFCrdpmxk',lk:'Watch the showreel',more:[['Film focus','#films']]},
- {t:'Kaali Dhul',y:2026,c:'Films',w:'Tribal Cinema of India',ty:'In development',img:'a/kd-cave.webp',d:'From the recce: caves, quarry walls and a pit lake.',href:'#films',lk:'See the recce'},
+ {t:'Kaali Dhul',y:2026,c:'Films',w:'Feature film',ty:'In development',img:'a/kd-cave.webp',d:'From the recce: caves, quarry walls and a pit lake.',href:'#films',lk:'See the recce'},
  {t:'On Set',y:2025,c:'Films',w:'Feature film',ty:'Script supervision, line production',img:'a/set-arri.webp',d:'Script supervision and line production by Shristy Marandi.',href:'#sheet',lk:'Contact sheet'},
  {t:'The Unsung',y:'—',c:'Films',w:'Sarah Thomas',ty:'Documentary · PR, research, graphics, poster',img:'a/unsung.webp',d:'PR, research, graphics and poster design for an internationally acclaimed tribal documentary with 30+ awards.',href:'https://vimeo.com/341668703',lk:'Watch the trailer on Vimeo'},
  {t:'Beluga',y:'—',c:'Films',w:'Documentary',ty:'Documentary · Edit',img:'a/beluga.webp',d:'Edited by Studio 04AM. An internationally acclaimed documentary, set for its major release on Netflix India.'},
@@ -796,7 +796,7 @@ offers.addEventListener('keydown',e=>{if(e.key==='ArrowRight')offers.scrollBy({l
 /* quotes + clients */
 const Q=[['This studio truly delivers when it comes to creativity. The customer service is great.','Maria Manila Tudu'],['Thank you for bringing my vision to life. Your talent behind the camera is truly impressive!','Anisha Martha'],['They delivered the work exactly as I had envisioned—and honestly, even exceeded my expectations.','Elina Kachhap, merchandise video']];
 $('#quotes').innerHTML=Q.map(q=>`<blockquote><q>${esc(q[0])}</q><cite>${esc(q[1])} · Google review</cite></blockquote>`).join('');
-$('#clients').innerHTML='Amazon|Flipkart|Myntra|Microsoft|Xiaomi|Unacademy|Prestige Group|Titan|Reebok|Timex|Van Heusen|United Colors of Benetton|Wrogn|Welspun|Cleartrip|BankBazaar|Nova IVF|TLC India|YouTube India|MyGov India|Tata|Jharkhand Khadi|Jaago Music|Sheldon Bangera|Tom Murmu|Joseph Brothers & Crew|Echo Jharkhand|Covenant Music|Nemha Valley Foundation|Dayjoy India|APLUSB Decor|The Nishant Podcast|4given|Tribal Cinema of India|Livdemy|Bloom|ESMPA|Saagen Ventures'.split('|').map(c=>`<div>${esc(c)}</div>`).join('');
+$('#clients').innerHTML='Amazon|Flipkart|Myntra|Microsoft|Xiaomi|Unacademy|Prestige Group|Titan|Reebok|Timex|Van Heusen|United Colors of Benetton|Wrogn|Welspun|Cleartrip|BankBazaar|Nova IVF|TLC India|YouTube India|MyGov India|Tata|Jharkhand Khadi|Jaago Music|Sheldon Bangera|Tom Murmu|Joseph Brothers & Crew|Echo Jharkhand|Covenant Music|Nemha Valley Foundation|Dayjoy India|APLUSB Decor|The Nishant Podcast|4given|Livdemy|Bloom|ESMPA|Saagen Ventures'.split('|').map(c=>`<div>${esc(c)}</div>`).join('');
 
 /* menu */
 const mb=$('#mbtn'),dr=$('#drawer');
