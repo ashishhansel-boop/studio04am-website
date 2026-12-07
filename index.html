@@ -295,7 +295,7 @@ figcaption{position:absolute;left:12px;bottom:10px;font-size:13px;color:#fff;tex
 .circ:hover{background:var(--ink);color:var(--paper)}
 /* studio */
 .duo2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
-.fd .ph{aspect-ratio:4/3;overflow:hidden;border-radius:3px}
+.fd{border-top:2px solid var(--ink);padding-top:18px}
 .fd img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .8s}
 .fd:hover img{filter:none}
 .fd h3{margin:18px 0 2px;font-size:clamp(28px,3vw,40px)}
@@ -601,8 +601,8 @@ dialog::backdrop{background:rgba(6,5,4,.88);backdrop-filter:blur(4px)}
  <div class="wrap">
   <div class="sec-h"><div><div class="lbl">The studio</div><h2 class="t up">Two founders, one crew</h2></div><p class="m">Founded in 2019 in Ranchi, rooted in Jharkhand.</p></div>
   <div class="duo2">
-   <article class="fd"><div class="ph"><img src="a/shristy.webp" alt="Shristy Marandi" loading="lazy" style="object-position:center 25%"></div><div class="lbl" style="margin-top:18px">Co-founder, creative director</div><h3 class="t up">Shristy Marandi</h3><p>Filmmaker, creative director and cultural advocate from the Santhal community, trained in Visual Communication at St. Joseph’s University, Bengaluru. More than eight years across films, advertising, documentaries and music videos, starting as assistant director, production assistant and editor for Amazon, Flipkart, Myntra, Unacademy, Xiaomi, Nova IVF and Titan, and on the award-winning documentary The Unsung. Director of Palimpsest. She works within the community on language and literacy, digital awareness and oral documentation, and is developing a coffee table book on rural tribal life.</p><div class="lnk"><a href="https://www.instagram.com/p/DUqMlxBEwbi/" target="_blank" rel="noopener">Tribal Design Forum talk ↗</a><a href="https://www.instagram.com/ek.shristy">Instagram ↗</a><a href="https://www.instagram.com/s/aGlnaGxpZ2h0OjE4Mjg5OTY2NjU0MjY0ODUx?story_media_id=3688638041960440055">More sets ↗</a></div></article>
-   <article class="fd"><div class="ph"><img src="a/ashish.webp" alt="Ashish Hansel Besra" loading="lazy" style="object-position:center 20%"></div><div class="lbl" style="margin-top:18px">Co-founder, executive producer</div><h3 class="t up">Ashish Hansel Besra</h3><p>Cinematographer and producer with nine years in audio-visual work. University topper in Mass Communication at Ranchi University, Media Head at Jaago Music from 2016 to 2020, and selected for YouTube NextUp for Artists 2019 as a duo with Tom Murmu.</p><div class="lnk"><a href="https://www.instagram.com/ashishhansel">Instagram ↗</a><a href="https://blog.google/intl/en-in/products/platforms/introducing-first-ever-class-of-2019/">YouTube NextUp 2019 ↗</a></div></article>
+   <article class="fd"><div class="lbl">Co-founder, creative director</div><h3 class="t up">Shristy Marandi</h3><p>Filmmaker, creative director and cultural advocate from the Santhal community, trained in Visual Communication at St. Joseph’s University, Bengaluru. More than eight years across films, advertising, documentaries and music videos, starting as assistant director, production assistant and editor for Amazon, Flipkart, Myntra, Unacademy, Xiaomi, Nova IVF and Titan, and on the award-winning documentary The Unsung. Director of Palimpsest. She works within the community on language and literacy, digital awareness and oral documentation, and is developing a coffee table book on rural tribal life.</p><div class="lnk"><a href="https://www.instagram.com/p/DUqMlxBEwbi/" target="_blank" rel="noopener">Tribal Design Forum talk ↗</a><a href="https://www.instagram.com/ek.shristy">Instagram ↗</a><a href="https://www.instagram.com/s/aGlnaGxpZ2h0OjE4Mjg5OTY2NjU0MjY0ODUx?story_media_id=3688638041960440055">More sets ↗</a></div></article>
+   <article class="fd"><div class="lbl">Co-founder, executive producer</div><h3 class="t up">Ashish Hansel Besra</h3><p>Cinematographer and producer with nine years in audio-visual work. University topper in Mass Communication at Ranchi University, Media Head at Jaago Music from 2016 to 2020, and selected for YouTube NextUp for Artists 2019 as a duo with Tom Murmu.</p><div class="lnk"><a href="https://www.instagram.com/ashishhansel">Instagram ↗</a><a href="https://blog.google/intl/en-in/products/platforms/introducing-first-ever-class-of-2019/">YouTube NextUp 2019 ↗</a></div></article>
   </div>
   <div class="team"><div><span>Director</span><b>Shristy Marandi</b></div><div><span>Executive producer</span><b>Ashish Hansel Besra</b></div></div>
   <div class="quotes" id="quotes"></div>
@@ -851,7 +851,7 @@ reg('.focus-hero img','img',6);
 reg('.duo figure img','img',6);
 reg('.sheet figure img','img',5);
 reg('.pod figure img','img',5);
-reg('.fd .ph img','img',6);
+
 reg('.prt img','img',5);
 
 reg('.reel video','img',8);
