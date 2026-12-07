@@ -190,7 +190,7 @@ figcaption{position:absolute;left:12px;bottom:10px;font-size:13px;color:#fff;tex
 .row .ar{transition:transform .3s}
 .row:hover .nm{transform:translateX(10px);color:var(--acc)}
 .row:hover .ar{transform:translateX(4px)}
-@media(max-width:760px){.row{grid-template-columns:3.6em minmax(0,1fr) 20px}.row .wh,.row .ty{display:none}}
+.row{grid-template-columns:5.5em minmax(0,1fr) 28px}.row .wh,.row .ty{display:none}
 .peek{position:fixed;left:0;top:0;z-index:40;width:300px;aspect-ratio:4/3;border-radius:4px;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .2s;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 .peek.on{opacity:1}
 .peek img,.peek .post{width:100%;height:100%;object-fit:cover}
@@ -421,6 +421,20 @@ dialog::backdrop{background:rgba(6,5,4,.88);backdrop-filter:blur(4px)}
 .drawer{inset:auto 12px 86px 12px!important;border:1px solid var(--line);border-radius:16px;z-index:54}
 .nav .wrap{justify-content:flex-start}
 @media(prefers-reduced-motion:reduce){.portal{height:160vh}.pt-hint{animation:none!important}.strip{animation:strip calc(var(--dur,80s)*1.8) linear infinite!important}.strip.rev{animation-direction:reverse!important}.rg-card{transition:none}}
+/* folds: detail text appears on request */
+.more{margin-top:22px;border-top:1px solid currentColor;border-color:color-mix(in srgb,currentColor 18%,transparent)}
+.more>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;cursor:pointer;list-style:none;font:500 11.5px/1 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;opacity:.72;transition:opacity .2s}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary:hover{opacity:1}
+.more>summary i{position:relative;width:12px;height:12px}
+.more>summary i::before,.more>summary i::after{content:"";position:absolute;left:0;top:5.5px;width:12px;height:1px;background:currentColor;transition:transform .35s cubic-bezier(.16,.84,.2,1)}
+.more>summary i::after{transform:rotate(90deg)}
+.more[open]>summary i::after{transform:rotate(0)}
+.more-in{padding:4px 0 18px}
+.more[open] .more-in{animation:moreIn .5s cubic-bezier(.16,.84,.2,1)}
+@keyframes moreIn{from{opacity:0;translate:0 -8px}}
+.ai3 .more{margin-top:12px}
+.fd .more{margin-top:12px}
 /* floating join tab */
 .join{position:fixed;right:max(2vw,16px);bottom:max(2.4vw,18px);z-index:45;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px 0 18px;border-radius:999px;background:var(--acc);color:#140c08;font:800 15px/1 'Inter Tight',sans-serif;text-transform:uppercase;letter-spacing:.02em;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .45s cubic-bezier(.16,.84,.2,1),opacity .35s,background .25s,color .25s}
 .join i{width:8px;height:8px;border-radius:50%;background:#140c08;animation:jp 2s ease-in-out infinite}
@@ -534,22 +548,23 @@ dialog::backdrop{background:rgba(6,5,4,.88);backdrop-filter:blur(4px)}
     </div>
     <h3 class="t up">Palimpsest</h3>
     <p class="credit">A film by <b>Shristy Marandi</b> · India · 2025 · 43 min · Santhali, English subtitles</p>
-    <p class="syn">Ten days of Dasai: a Kamru Guru, the boys he teaches, and an oral tradition filmed before it fades.</p>
+    
     <div class="cta"><a class="btn fill" href="https://youtu.be/N3LFCrdpmxk" target="_blank" rel="noopener">▶ Watch the showreel</a><a class="btn" href="mailto:04amproductions@gmail.com?subject=Palimpsest%20screener">Request a screener</a><a class="btn" href="https://www.instagram.com/palimpsest.film">@palimpsest.film</a></div>
    </div>
-   <dl class="dl">
+   
+  </div>
+  <details class="more"><summary><span>Synopsis, credits and press</span><i aria-hidden="true"></i></summary><div class="more-in"><div class="focus" style="margin-top:0"><div><p class="syn">Ten days of Dasai: a Kamru Guru, the boys he teaches, and an oral tradition filmed before it fades.</p></div><dl class="dl">
     <div><dt>Written, directed, edited</dt><dd>Shristy Marandi</dd></div>
     <div><dt>Director of photography</dt><dd>Ashish Hansel Besra</dd></div>
     <div><dt>On-set sound</dt><dd>Ashish Hansel Besra</dd></div>
     <div><dt>Sound and audio post</dt><dd>Rishabh Nag · Covenant Music</dd></div>
     <div><dt>Produced by</dt><dd>Studio 04AM</dd></div>
-   </dl>
-  </div>
-  <div class="press">
+   </dl></div><div class="press">
    <a href="https://indianexpress.com/article/express-sunday-eye/adivasi-filmmakers-reclaiming-their-stories-from-santhali-cinema-to-digital-archives-10823476/"><b>The Indian Express</b><span>Adivasi filmmakers reclaiming their stories, from Santhali cinema to digital archives</span><em>Sunday Eye · 2026 ↗</em></a>
    <a href="https://tribaldesignforum.com/event/palimpsest-remembering-what-the-modern-world-forgets-shristy-marandi/"><b>Tribal Design Forum</b><span>Palimpsest: Remembering What the Modern World Forgets</span><em>Session 248 · Feb 2026 ↗</em></a>
    <a href="https://uditvani.in/?p=92545"><b>Samvaad 2025</b><span>Special Jury Mention at the 8th National Film Festival of Samuday se Saath</span><em>Jamshedpur ↗</em></a>
   </div>
+</div></details>
 
   <div style="margin-top:clamp(72px,9vw,120px)">
    <div class="dev"><div><div class="lbl">In development · From the recce</div><h2 class="t up" style="margin:6px 0 0;font-size:clamp(44px,6.4vw,92px)">Kaali Dhul</h2><p class="credit">Feature film · Unreleased</p></div></div>
@@ -601,22 +616,22 @@ dialog::backdrop{background:rgba(6,5,4,.88);backdrop-filter:blur(4px)}
     <h3 class="t up" style="margin:10px 0 0;font-size:clamp(40px,4.6vw,64px)">Dinam Din</h3>
     <p class="credit">A film by <b>Shristy Marandi</b> · sung by Annu Alphonsa Kisku</p>
     
-    <div class="stat"><div><b>1.1M+</b><span class="m">views on YouTube</span></div><div><b>15K+</b><span class="m">likes</span></div></div>
-    <dl class="mini"><div><dt>Cinematography</dt><dd>Ashish Hansel Besra</dd></div><div><dt>Edit and colour</dt><dd>Shristy Marandi</dd></div><div><dt>Music</dt><dd>Leonard Hansda, Tom Murmu</dd></div><div><dt>Label</dt><dd>Echo Jharkhand</dd></div></dl>
+    <details class="more"><summary><span>Credits and numbers</span><i aria-hidden="true"></i></summary><div class="more-in"><div class="stat"><div><b>1.1M+</b><span class="m">views on YouTube</span></div><div><b>15K+</b><span class="m">likes</span></div></div>
+    <dl class="mini"><div><dt>Cinematography</dt><dd>Ashish Hansel Besra</dd></div><div><dt>Edit and colour</dt><dd>Shristy Marandi</dd></div><div><dt>Music</dt><dd>Leonard Hansda, Tom Murmu</dd></div><div><dt>Label</dt><dd>Echo Jharkhand</dd></div></dl></div></details>
    </div>
   </div>
   <div class="pod">
    <div class="vert cine"><video id="tnpv" src="a/tnp-reel.mp4" poster="a/tnp-poster.webp" muted loop playsinline preload="none" aria-label="The Nishant Podcast, episode 8 reel"></video><button class="snd" id="tnpSnd">Sound on</button></div>
-   <div><figure class="cine" style="aspect-ratio:3/2"><img class="dev-img" src="a/tnp-set.webp" alt="The Nishant Podcast set" loading="lazy" style="width:100%;height:100%;object-fit:cover"></figure><h3 class="t up">The Nishant Podcast</h3><p class="m" style="margin:0">Multicam sessions, cut for reels.</p><ul class="eps"><li><a href="https://youtu.be/pmIOF69PQ84" target="_blank" rel="noopener"><span>A Filmmaker’s Journey Through Documentary Cinema</span><em>with Anuj Kumar ↗</em></a></li><li><a href="https://youtu.be/LWK5r_jGm1o" target="_blank" rel="noopener"><span>Making Everything Easy for Your Kids? Why That’s a Mistake</span><em>Full episode ↗</em></a></li><li><a href="https://www.instagram.com/thenishantpodcast/" target="_blank" rel="noopener"><span>@thenishantpodcast</span><em>Reels on Instagram ↗</em></a></li></ul></div>
+   <div><figure class="cine" style="aspect-ratio:3/2"><img class="dev-img" src="a/tnp-set.webp" alt="The Nishant Podcast set" loading="lazy" style="width:100%;height:100%;object-fit:cover"></figure><h3 class="t up">The Nishant Podcast</h3><p class="m" style="margin:0">Multicam sessions, cut for reels.</p><details class="more"><summary><span>Episodes</span><i aria-hidden="true"></i></summary><div class="more-in"><ul class="eps"><li><a href="https://youtu.be/pmIOF69PQ84" target="_blank" rel="noopener"><span>A Filmmaker’s Journey Through Documentary Cinema</span><em>with Anuj Kumar ↗</em></a></li><li><a href="https://youtu.be/LWK5r_jGm1o" target="_blank" rel="noopener"><span>Making Everything Easy for Your Kids? Why That’s a Mistake</span><em>Full episode ↗</em></a></li><li><a href="https://www.instagram.com/thenishantpodcast/" target="_blank" rel="noopener"><span>@thenishantpodcast</span><em>Reels on Instagram ↗</em></a></li></ul></div></details></div>
    <div><figure class="cine" style="aspect-ratio:1"><img class="dev-img" src="a/eko-dina.webp" alt="Eko Dina single artwork for 4given" loading="lazy" style="width:100%;height:100%;object-fit:cover"></figure><h3 class="t up">Eko Dina</h3><p class="m" style="margin:0">Single artwork for 4given.</p></div>
   </div>
-  <div class="events"><div class="lbl" style="margin:20px 0 6px">Events, tours and conferences</div><ul>
+  <div style="margin-top:48px"><details class="more"><summary><span>Events, tours and conferences</span><i aria-hidden="true"></i></summary><div class="more-in"><div class="events"><ul>
    <li><b>Life Awards</b><span>Event media and technical planning</span><em>2023 – 2025</em></li>
    <li><b>Faith Flex Tour</b><span>Joseph Brothers &amp; Crew, tour media</span><em>May – Jun 2025</em></li>
    <li><b>RMSN Utsav Mela</b><span>Nemha Valley Foundation</span><em>Apr 2025</em></li>
    <li><b>Shillong Revival Media Conference</b><span>Media production and technical planning</span><em>Shillong</em></li>
    <li><b>RAṚ 2026</b><span>Panel on cultural identity, creative economies, music and media</span><em>Dumka · 2026</em></li>
-  </ul></div>
+  </ul></div></div></details></div>
  </div>
 </section>
 
@@ -643,9 +658,9 @@ dialog::backdrop{background:rgba(6,5,4,.88);backdrop-filter:blur(4px)}
  <div class="wrap">
   <div class="sec-h"><div><div class="lbl" style="color:var(--acc)">AI and technology</div><h2 class="t up">Human direction, new tools</h2></div></div>
   <div class="ai3">
-   <article><h3 class="t up">AI filmmaking</h3><ul><li>Storyboards and shot planning</li><li>Character continuity</li><li>Scene and look development</li></ul></article>
-   <article><h3 class="t up">Live systems</h3><ul><li>Multicam switching and livestreams</li><li>ProPresenter and Ableton show control</li><li>One-trigger audio and visual playback</li></ul></article>
-   <article><h3 class="t up">For organisations</h3><ul><li>Websites and digital platforms</li><li>Campaign and content systems</li><li>Ticketing and fundraising videos</li></ul></article>
+   <article><h3 class="t up">AI filmmaking</h3><details class="more"><summary><span>What we do</span><i aria-hidden="true"></i></summary><div class="more-in"><ul><li>Storyboards and shot planning</li><li>Character continuity</li><li>Scene and look development</li></ul></div></details></article>
+   <article><h3 class="t up">Live systems</h3><details class="more"><summary><span>What we do</span><i aria-hidden="true"></i></summary><div class="more-in"><ul><li>Multicam switching and livestreams</li><li>ProPresenter and Ableton show control</li><li>One-trigger audio and visual playback</li></ul></div></details></article>
+   <article><h3 class="t up">For organisations</h3><details class="more"><summary><span>What we do</span><i aria-hidden="true"></i></summary><div class="more-in"><ul><li>Websites and digital platforms</li><li>Campaign and content systems</li><li>Ticketing and fundraising videos</li></ul></div></details></article>
   </div>
   <div class="ws">
    <div><div class="now" style="margin:0">Now booking · Online · 6 hours</div><h3 class="t up">AI Media &amp; Missions</h3><p class="credit">Led by <b>Ashish Hansel Besra</b></p><p class="m">Live AI-agent demos, websites and fundraising videos, built in the room.</p><div class="cta"><a class="btn fill" href="mailto:04amproductions@gmail.com?subject=AI%20Media%20%26%20Missions%20booking">Book a seat</a></div></div>
@@ -679,13 +694,12 @@ dialog::backdrop{background:rgba(6,5,4,.88);backdrop-filter:blur(4px)}
  <div class="wrap">
   <div class="sec-h"><div><div class="lbl">The studio</div><h2 class="t up">Two founders, one crew</h2></div></div>
   <div class="duo2">
-   <article class="fd"><div class="lbl">Co-founder, creative director</div><h3 class="t up">Shristy Marandi</h3><p>Filmmaker and creative director from the Santhal community. Director of Palimpsest.</p><div class="lnk"><a href="https://www.instagram.com/p/DUqMlxBEwbi/" target="_blank" rel="noopener">Tribal Design Forum talk ↗</a><a href="https://www.instagram.com/ek.shristy">Instagram ↗</a><a href="https://www.instagram.com/s/aGlnaGxpZ2h0OjE4Mjg5OTY2NjU0MjY0ODUx?story_media_id=3688638041960440055">More sets ↗</a></div></article>
-   <article class="fd"><div class="lbl">Co-founder, executive producer</div><h3 class="t up">Ashish Hansel Besra</h3><p>Cinematographer and producer. YouTube NextUp 2019, with Tom Murmu.</p><div class="lnk"><a href="https://www.instagram.com/ashishhansel">Instagram ↗</a><a href="https://blog.google/intl/en-in/products/platforms/introducing-first-ever-class-of-2019/">YouTube NextUp 2019 ↗</a></div></article>
+   <article class="fd"><div class="lbl">Co-founder, creative director</div><h3 class="t up">Shristy Marandi</h3><details class="more"><summary><span>About</span><i aria-hidden="true"></i></summary><div class="more-in"><p>Filmmaker and creative director from the Santhal community. Director of Palimpsest.</p><div class="lnk"><a href="https://www.instagram.com/p/DUqMlxBEwbi/" target="_blank" rel="noopener">Tribal Design Forum talk ↗</a><a href="https://www.instagram.com/ek.shristy">Instagram ↗</a><a href="https://www.instagram.com/s/aGlnaGxpZ2h0OjE4Mjg5OTY2NjU0MjY0ODUx?story_media_id=3688638041960440055">More sets ↗</a></div></div></details></article>
+   <article class="fd"><div class="lbl">Co-founder, executive producer</div><h3 class="t up">Ashish Hansel Besra</h3><details class="more"><summary><span>About</span><i aria-hidden="true"></i></summary><div class="more-in"><p>Cinematographer and producer. YouTube NextUp 2019, with Tom Murmu.</p><div class="lnk"><a href="https://www.instagram.com/ashishhansel">Instagram ↗</a><a href="https://blog.google/intl/en-in/products/platforms/introducing-first-ever-class-of-2019/">YouTube NextUp 2019 ↗</a></div></div></details></article>
   </div>
-  <div class="team"><div><span>Director</span><b>Shristy Marandi</b></div><div><span>Executive producer</span><b>Ashish Hansel Besra</b></div></div>
-  <div class="quotes" id="quotes"></div>
-  <div class="lbl" style="margin-top:72px">Trusted by</div>
-  <div class="clients" id="clients" style="margin-top:14px"></div>
+  <div style="margin-top:56px"><details class="more"><summary><span>Reviews and clients</span><i aria-hidden="true"></i></summary><div class="more-in"><div class="quotes" id="quotes"></div>
+  <div class="lbl" style="margin-top:40px">Trusted by</div>
+  <div class="clients" id="clients" style="margin-top:14px"></div></div></details></div>
  </div>
 </section>
 
