@@ -292,6 +292,7 @@ figcaption{position:absolute;left:12px;bottom:10px;font-size:13px;color:#fff;tex
 .tkt p{margin:0;font-size:14px;opacity:.78;flex:1}
 .tkt hr{border:0;border-top:2px dashed currentColor;opacity:.35;margin:0 -22px}
 .tkt b{font:900 42px/1 'Inter Tight',sans-serif;letter-spacing:-.04em;white-space:nowrap}
+.tkt b.rate{font:800 22px/1.1 'Inter Tight',sans-serif;letter-spacing:-.01em;text-transform:uppercase}
 .tkt b em{font-style:normal;font-size:14px;font-weight:600;opacity:.65;margin-left:4px}
 .rail-ctl{display:flex;gap:8px}
 .circ{width:46px;height:46px;border-radius:50%;border:1px solid currentColor;background:transparent;cursor:pointer;display:grid;place-items:center}
@@ -684,7 +685,7 @@ dialog::backdrop{background:rgba(6,5,4,.88);backdrop-filter:blur(4px)}
 
 <section class="band paper" id="rentals" style="padding-top:0">
  <div class="wrap">
-  <div class="sec-h"><div><div class="lbl">Gear and studio</div><h2 class="t up">Rental offers</h2></div><div style="display:flex;gap:16px;align-items:end;flex-wrap:wrap"><p class="m" style="max-width:340px">Offers change through the month. Call or WhatsApp +91 89874 61511 for this week’s price.</p><div class="rail-ctl"><button class="circ" id="oPrev" aria-label="Previous offer">←</button><button class="circ" id="oNext" aria-label="Next offer">→</button></div></div></div>
+  <div class="sec-h"><div><div class="lbl">Gear and studio</div><h2 class="t up">Rental offers</h2></div><div style="display:flex;gap:16px;align-items:end;flex-wrap:wrap"><p class="m" style="max-width:340px">Rates on request. Call or WhatsApp +91 89874 61511.</p><div class="rail-ctl"><button class="circ" id="oPrev" aria-label="Previous offer">←</button><button class="circ" id="oNext" aria-label="Next offer">→</button></div></div></div>
   <div class="offers" id="offers" tabindex="0" aria-label="Rental offers"></div>
   <div class="cta"><a class="btn" style="color:var(--ink)" href="tel:+918987461511">Call 89874 61511</a><a class="btn" style="color:var(--ink)" href="https://wa.me/918987461511">WhatsApp</a></div>
  </div>
@@ -889,9 +890,9 @@ const SV=[
 $('#acc').innerHTML=SV.map(s=>`<details><summary><span>${s[0]}</span><i aria-hidden="true">+</i></summary><div class="body" style="grid-template-columns:minmax(0,1fr)"><ul>${s[2].map(x=>`<li>${x}</li>`).join('')}</ul></div></details>`).join('');
 
 /* offers */
-const OF=[['Cinema','Sony FX3','Extra batteries, 240GB CFexpress card, monitoring, XLR handle','₹3,500','',1],['Stills and video','Canon R3','15–35mm, 50mm f/1.8, 70–200mm, extra batteries','₹6,000',''],['Mirrorless','Sony A7 III','Body, ready to shoot','₹2,000','/ day'],['Creators','Vlogging kit','Sony a6500, DJI Mic, GoPro, on-camera light, tripod','₹3,000',''],['Live','ATEM Mini Pro','4-channel switcher, director’s monitor, HDMI cables','₹3,500',''],['Studio','Podcast studio','Full set and equipment, make-up room, guest lounge','₹9,999','/ 4 hrs',1],['Audio','Your song, produced','Production, mixing and mastering','₹25,000','']];
+const OF=[['Cinema','Sony FX3','Extra batteries, 240GB CFexpress card, monitoring, XLR handle','','',1],['Stills and video','Canon R3','15–35mm, 50mm f/1.8, 70–200mm, extra batteries','',''],['Mirrorless','Sony A7 III','Body, ready to shoot','','/ day'],['Creators','Vlogging kit','Sony a6500, DJI Mic, GoPro, on-camera light, tripod','',''],['Live','ATEM Mini Pro','4-channel switcher, director’s monitor, HDMI cables','',''],['Studio','Podcast studio','Full set and equipment, make-up room, guest lounge','','/ 4 hrs',1],['Audio','Your song, produced','Production, mixing and mastering','','']];
 const offers=$('#offers');
-offers.innerHTML=OF.map(o=>`<article class="tkt${o[5]?' hot':''}"><small><span>${o[0]}</span><span>04AM</span></small><h4>${o[1]}</h4><p>${o[2]}</p><hr><b>${o[3]}<em>${o[4]}</em></b></article>`).join('');
+offers.innerHTML=OF.map(o=>`<article class="tkt${o[5]?' hot':''}"><small><span>${o[0]}</span><span>04AM</span></small><h4>${o[1]}</h4><p>${o[2]}</p><hr><b class="rate">Call for rates</b></article>`).join('');
 const step=()=>offers.firstElementChild.getBoundingClientRect().width+16;
 $('#oNext').onclick=()=>offers.scrollBy({left:step(),behavior:'smooth'});
 $('#oPrev').onclick=()=>offers.scrollBy({left:-step(),behavior:'smooth'});
