@@ -356,12 +356,12 @@ dialog::backdrop{background:rgba(6,5,4,.88);backdrop-filter:blur(4px)}
 .motto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,56px);align-items:start;margin-top:28px}
 .motto q{quotes:none;font:600 clamp(28px,3.4vw,46px)/1.15 'Inter Tight',sans-serif;color:#9a765e}
 .motto p{margin:0;color:#5b555c}
-.sw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-.sw button{display:flex;flex-direction:column;justify-content:flex-end;gap:2px;min-height:150px;padding:14px;border:1px solid rgba(0,0,0,.06);border-radius:6px;text-align:left;cursor:copy;font:600 14px/1.2 Inter,sans-serif;transition:transform .35s cubic-bezier(.16,.84,.2,1)}
-.sw button:hover{transform:translateY(-4px)}
-.sw button span{font-weight:500;font-size:12px;opacity:.85}
-.sw.tint button{min-height:72px}
-@media(max-width:700px){.sw{grid-template-columns:repeat(3,minmax(0,1fr))}.crests{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.motto{grid-template-columns:minmax(0,1fr)}}
+.swt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.swt button{display:flex;flex-direction:column;justify-content:flex-end;gap:2px;min-height:150px;padding:14px;border:1px solid rgba(0,0,0,.06);border-radius:6px;text-align:left;cursor:copy;font:600 14px/1.2 Inter,sans-serif;transition:transform .35s cubic-bezier(.16,.84,.2,1)}
+.swt button:hover{transform:translateY(-4px)}
+.swt button span{font-weight:500;font-size:12px;opacity:.85}
+.swt.tint button{min-height:72px}
+@media(max-width:700px){.swt{grid-template-columns:repeat(3,minmax(0,1fr))}.crests{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.motto{grid-template-columns:minmax(0,1fr)}}
 .world{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px}
 .world figure{margin:0;position:relative;overflow:hidden;border-radius:4px;background:#ddd}
 .world .col{display:grid;gap:12px}
@@ -406,7 +406,7 @@ dialog::backdrop{background:rgba(6,5,4,.88);backdrop-filter:blur(4px)}
 <body>
 <div class="sbar" id="sbar" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<a class="join" id="join" href="#contact"><i aria-hidden="true"></i>Join us</a>
+<a class="join off" id="join" href="#contact"><i aria-hidden="true"></i>Join us</a>
 
 <header class="nav" id="nav">
  <div class="wrap">
@@ -578,8 +578,8 @@ dialog::backdrop{background:rgba(6,5,4,.88);backdrop-filter:blur(4px)}
   <div class="motto"><q lang="sa">शतायुर्वै पुरुषः</q><p>The rod of Asclepius rises from an open book under a sunrise arch, held by the institute’s full name and framed in laurels. The Sanskrit line, on a life of a hundred years, sets the promise of the place: care that adds years and learning that lasts. The crest runs in warm brown or a quiet grey, and reverses to white.</p></div>
 
   <div class="bim-h"><h3 class="t up">Colour</h3><p class="m" style="margin:0">Tap a swatch to copy its hex.</p></div>
-  <div class="sw" id="sw"></div>
-  <div class="sw tint" id="sw2" style="margin-top:10px"></div>
+  <div class="swt" id="sw"></div>
+  <div class="swt tint" id="sw2" style="margin-top:10px"></div>
 
   <div class="bim-h"><h3 class="t up">In the world</h3></div>
   <div class="world">
@@ -857,7 +857,7 @@ const rio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.
 document.querySelectorAll('.dev-img').forEach(el=>rio.observe(el));
 
 /* join tab: hidden when the contact section is on screen */
-const joinEl=$('#join');new IntersectionObserver(es=>joinEl.classList.toggle('off',es[0].isIntersecting),{threshold:.15}).observe($('#contact'));
+const joinEl=$('#join'),joinSeen=new Map();const jio=new IntersectionObserver(es=>{es.forEach(e=>joinSeen.set(e.target.id,e.isIntersecting&&(e.target.id!=='hero'||e.intersectionRatio>.35)));joinEl.classList.toggle('off',[...joinSeen.values()].some(Boolean))},{threshold:[0,.15,.35,.6]});jio.observe($('#contact'));jio.observe($('#hero'));
 /* ---------- motion layer ---------- */
 const nav=$('#nav'),phs=[...document.querySelectorAll('.slide .ph')],sbar=$('#sbar');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -867,7 +867,7 @@ const all=s=>[...document.querySelectorAll(s)];
 all('.sec-h h2,.dev h2,.reel h2,.foot h2,.focus h3,.dd h3,.ws h3,.bim-h h3').forEach(h=>{h.innerHTML=`<span class="ln"><span>${h.innerHTML}</span></span>`;h.classList.add('rvm')});
 
 /* staggered reveals: siblings under one parent step by 80ms */
-['.sec-h .lbl','.sec-h > :last-child:not(:first-child)','.intro .wrap > div:first-child','.intro .big','.facts > div','.laurel','.focus .credit','.syn','.focus .cta','.dl > div','.press a','.dev > div > .lbl','.dev .credit','.dev > p','.reel .now','.reel .credit','.reel .logline','.reel .cta','.dd > div','.dd-a','.pod > div','.events li','.ai3 article','.ws','.flow > div','.acc details','.tkt','.fd','.team > div','.quotes blockquote','.foot > .wrap > .lbl','.foot .syn','.foot .cta','.grid4 > div','.bim-facts > div','.crests button','.motto > *','.sw button','.world figure','.uni > *']
+['.sec-h .lbl','.sec-h > :last-child:not(:first-child)','.intro .wrap > div:first-child','.intro .big','.facts > div','.laurel','.focus .credit','.syn','.focus .cta','.dl > div','.press a','.dev > div > .lbl','.dev .credit','.dev > p','.reel .now','.reel .credit','.reel .logline','.reel .cta','.dd > div','.dd-a','.pod > div','.events li','.ai3 article','.ws','.flow > div','.acc details','.tkt','.fd','.team > div','.quotes blockquote','.foot > .wrap > .lbl','.foot .syn','.foot .cta','.grid4 > div','.bim-facts > div','.crests button','.motto > *','.swt button','.world figure','.uni > *']
  .forEach(sel=>{const seen=new Map();all(sel).forEach(el=>{if(el.classList.contains('rv'))return;const k=el.parentNode,n=seen.get(k)||0;seen.set(k,n+1);el.classList.add('rv');el.style.setProperty('--d',Math.min(n*.08,.56)+'s')})});
 
 /* count-up figures */
