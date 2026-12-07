@@ -421,7 +421,7 @@ dialog::backdrop{background:rgba(6,5,4,.88);backdrop-filter:blur(4px)}
 @media(max-width:980px){.dk-links{display:none}.dk-menu{display:block}}
 .drawer{inset:auto 12px 86px 12px!important;border:1px solid var(--line);border-radius:16px;z-index:54}
 .nav .wrap{justify-content:flex-start}
-@media(prefers-reduced-motion:reduce){.portal{height:160vh}.pt-hint{animation:none!important}.strip{animation:strip calc(var(--dur,80s)*1.8) linear infinite!important}.strip.rev{animation-direction:reverse!important}.rg-card{transition:none}}
+@media(prefers-reduced-motion:reduce){.pt-sq img{animation:kb 14s ease-out both!important}.pt-hint{animation:none!important}.strip{animation:strip calc(var(--dur,80s)*1.8) linear infinite!important}.strip.rev{animation-direction:reverse!important}.rg-card{transition:none}}
 /* folds: detail text appears on request */
 .more{margin-top:22px;border-top:1px solid currentColor;border-color:color-mix(in srgb,currentColor 18%,transparent)}
 .more>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;cursor:pointer;list-style:none;font:500 11.5px/1 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;opacity:.72;transition:opacity .2s}
@@ -1009,7 +1009,7 @@ function frame(){
  ticking=false;const y=scrollY;
  nav.classList.toggle('solid',y>40);
  sbar.style.setProperty('--sp',(y/docH).toFixed(4));
- if(reduce){portalSoft(y);ringF(y);return}
+ if(reduce){portalF(y);ringF(y);return}
  portalF(y);ringF(y);
  const yh=Math.max(0,y-heroTop);
  if(y<heroTop+vh*1.3){
