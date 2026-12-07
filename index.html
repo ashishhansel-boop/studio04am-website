@@ -347,20 +347,20 @@ dialog::backdrop{background:rgba(6,5,4,.88);backdrop-filter:blur(4px)}
 .js .dev-img.in{clip-path:inset(0 0 0 0);transform:none}
 @media (hover:hover) and (pointer:fine){.cine{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Ccircle cx='32' cy='32' r='27' fill='rgba(0,0,0,.35)' stroke='white' stroke-width='1.5'/%3E%3Cpath d='M14 22v-8h8M42 14h8v8M50 42v8h-8M22 50h-8v-8' fill='none' stroke='white' stroke-width='1.5'/%3E%3Cpath d='M28 25l11 7-11 7z' fill='white'/%3E%3C/svg%3E") 32 32,pointer}}
 /* BIMSR case study (compact) */
-.bim{background:#f5f5f5;color:var(--ink);border-top:1px solid var(--pline);padding:clamp(56px,7vw,96px) 0}
+.bim{background:#f5f5f5;color:var(--ink);border-top:1px solid var(--pline);padding:clamp(40px,5vw,64px) 0}
 .bim .m,.bim .lbl{color:#5b555c}
-.bimg{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:12px;height:clamp(240px,26vw,340px)}
+.bimg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;height:clamp(150px,15vw,210px)}
 .bi{position:relative;margin:0;padding:0;border:0;border-radius:4px;overflow:hidden;background:#fff;cursor:zoom-in;text-align:left;color:inherit;font:inherit}
 .bi img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
 .bi:hover img{transform:scale(1.04)}
-.bi>span{position:absolute;left:10px;bottom:10px;padding:5px 10px;border-radius:999px;background:rgba(20,17,15,.72);color:#f5f5f5;font-size:12px;font-weight:600}
-.bi-crest img{object-fit:cover}
+.bi>span{position:absolute;left:8px;bottom:8px;padding:4px 9px;font-size:11px!important;border-radius:999px;background:rgba(20,17,15,.72);color:#f5f5f5;font-size:12px;font-weight:600}
+.bi-crest{transition:background .3s}.bi-crest img{object-fit:contain}
 .bi-uni img{object-position:top}
-.bi-pal{cursor:default;padding:10px 10px 44px;background:#fff}
+.bi-pal{cursor:default;padding:8px 8px 36px;background:#fff}
 .swt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:6px;height:100%}
 .swt button{display:flex;align-items:flex-end;padding:7px;border:1px solid rgba(0,0,0,.06);border-radius:4px;cursor:copy;font:600 11px/1 Inter,sans-serif;transition:transform .3s cubic-bezier(.16,.84,.2,1)}
 .swt button:hover{transform:translateY(-2px)}
-@media(max-width:860px){.bimg{grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:auto}.bi{aspect-ratio:1}.bi-photo,.bi-uni{grid-column:span 2;aspect-ratio:16/9}}
+@media(max-width:860px){.bimg{grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:auto}.bi{aspect-ratio:1}.bi-uni{grid-column:span 2;aspect-ratio:16/9}}
 .toast{position:fixed;left:50%;bottom:90px;z-index:70;translate:-50% 20px;opacity:0;padding:10px 16px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:14px;font-weight:600;transition:opacity .3s,translate .3s;pointer-events:none}
 .toast.on{opacity:1;translate:-50% 0}
 /* ===== signature layer: portal, strips, ring, dock, type ===== */
@@ -642,12 +642,11 @@ dialog::backdrop{background:rgba(6,5,4,.88);backdrop-filter:blur(4px)}
 
 <section class="band bim" id="bimsr">
  <div class="wrap">
-  <div class="sec-h"><div><div class="lbl">Brand identity · BIMSR</div><h2 class="t up">Birsa Institute</h2></div></div>
+  <div class="dev" style="margin-bottom:18px"><div><div class="lbl">Brand identity · Healthcare</div><h3 class="t up kd-h">BIMSR</h3><p class="credit">Birsa Institute of Medical Sciences and Research · Crest, colour, uniforms</p></div></div>
   <div class="bimg">
-   <button class="bi bi-photo cine" data-g="bim" data-i="0" aria-label="Open the crest on the reception wall"><img class="dev-img" src="https://www.bimsr.com/img/homepage/Hospital%20Reception.jpg" alt="The BIMSR crest on the hospital reception wall" loading="lazy" referrerpolicy="no-referrer"><span>In use · Reception</span></button>
-   <button class="bi bi-crest" id="crestBtn" data-g="bim" data-i="1" aria-label="Open the BIMSR crest"><img id="crestImg" src="a/bim-crest-brown.webp" alt="BIMSR crest" loading="lazy"><span>Crest · 4 versions</span></button>
+   <button class="bi bi-crest" id="crestBtn" data-g="bim" data-i="0" aria-label="Open the BIMSR crest"><img id="crestImg" src="a/bim-crest-brown.webp" alt="BIMSR crest" loading="lazy"><span>Crest · 4 versions</span></button>
    <div class="bi bi-pal"><div class="swt" id="sw"></div><span>Colour · tap to copy</span></div>
-   <button class="bi bi-uni" data-g="bim" data-i="5" aria-label="Open the BIMSR uniform system"><img src="a/bim-uniforms.webp" alt="BIMSR apparel and uniform colour system" loading="lazy"><span>Uniforms · by role</span></button>
+   <button class="bi bi-uni" data-g="bim" data-i="4" aria-label="Open the BIMSR uniform system"><img src="a/bim-uniforms.webp" alt="BIMSR apparel and uniform colour system" loading="lazy"><span>Uniforms · by role</span></button>
   </div>
  </div>
 </section>
@@ -768,10 +767,10 @@ const PRT=[['a/portrait-1.webp','Portrait in ivory satin, seated'],['a/portrait-
 if($('#prt'))$('#prt').innerHTML=PRT.map((s,i)=>`<button data-g="prt" data-i="${i}" aria-label="Open portrait ${i+1}"><img class="dev-img" src="${s[0]}" alt="${esc(s[1])}" loading="lazy"></button>`).join('');
 
 /* BIMSR crests, swatches */
-const BIM=[['https://www.bimsr.com/img/homepage/Hospital%20Reception.jpg','The BIMSR crest on the hospital reception wall'],['a/bim-crest-brown.webp','BIMSR crest in brown on white'],['a/bim-crest-onbrown.webp','BIMSR crest reversed on brown'],['a/bim-crest-grey.webp','BIMSR crest in grey on white'],['a/bim-crest-ongrey.webp','BIMSR crest reversed on grey'],['a/bim-uniforms.webp','BIMSR apparel and uniform colour system']];
+const BIM=[['a/bim-crest-brown.webp','BIMSR crest in brown on white'],['a/bim-crest-onbrown.webp','BIMSR crest reversed on brown'],['a/bim-crest-grey.webp','BIMSR crest in grey on white'],['a/bim-crest-ongrey.webp','BIMSR crest reversed on grey'],['a/bim-uniforms.webp','BIMSR apparel and uniform colour system']];
 const SW=[['#206A99','Blue','#fff'],['#05737A','Teal','#fff'],['#5B555C','Slate','#fff'],['#9A765E','Brown','#fff'],['#95B5C9','Mist','#14110f'],['#BFB6B4','Stone','#14110f']];
 $('#sw').innerHTML=SW.map(c=>`<button style="background:${c[0]};color:${c[2]}" data-hex="${c[0]}" aria-label="Copy ${c[1]} ${c[0]}">${c[0]}</button>`).join('');
-{const ci=$('#crestImg');let k=1;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(document.hidden)return;k=k%4+1;ci.style.opacity=0;setTimeout(()=>{ci.src=BIM[k][0];ci.alt=BIM[k][1];$('#crestBtn').dataset.i=k;ci.style.opacity=1},300)},2600);ci.style.transition='opacity .3s,transform 1s'}
+{const ci=$('#crestImg');let k=0;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(document.hidden)return;k=(k+1)%4;ci.style.opacity=0;setTimeout(()=>{$('#crestBtn').style.background=['#fff','#9a765e','#fff','#5b5b60'][k];ci.src=BIM[k][0];ci.alt=BIM[k][1];$('#crestBtn').dataset.i=k;ci.style.opacity=1},300)},2600);ci.style.transition='opacity .3s,transform 1s'}
 const toast=$('#toast');let tt;
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-hex]');if(!b)return;const h=b.dataset.hex;try{await navigator.clipboard.writeText(h);toast.textContent=h+' copied'}catch(err){toast.textContent=h}toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1600)});
 const G={set:SET,prt:PRT,bim:BIM},lb=$('#lb'),lbi=$('#lb-i');let lg='set',li=0;
