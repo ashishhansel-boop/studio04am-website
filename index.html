@@ -442,6 +442,16 @@ dialog::backdrop{background:rgba(6,5,4,.88);backdrop-filter:blur(4px)}
 @keyframes moreIn{from{opacity:0;translate:0 -8px}}
 .ai3 .more{margin-top:12px}
 .fd .more{margin-top:12px}
+/* contrast: text over images always sits on a scrim */
+.hero .shade{background:linear-gradient(90deg,rgba(8,7,6,.82) 0%,rgba(8,7,6,.5) 38%,rgba(8,7,6,0) 66%),linear-gradient(0deg,rgba(8,7,6,.92) 0%,rgba(8,7,6,.35) 42%,rgba(8,7,6,.1) 70%,rgba(8,7,6,.45) 100%)}
+.reel .shade{background:linear-gradient(90deg,rgba(8,7,6,.8) 0%,rgba(8,7,6,.45) 40%,rgba(8,7,6,0) 70%),linear-gradient(0deg,rgba(8,7,6,.9),rgba(8,7,6,.15) 55%,rgba(8,7,6,.35))!important}
+.pg-i{background:rgba(12,11,10,.78)!important;border-color:rgba(235,229,219,.12)!important}
+.pg-i.on{background:rgba(24,22,20,.9)!important}
+figcaption{padding:5px 10px;border-radius:999px;background:rgba(10,9,8,.66);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-size:12px!important;font-weight:500;text-shadow:none!important;line-height:1.2}
+.pt-hint,.pt-kick{color:#d8d1c6!important;text-shadow:0 1px 10px rgba(0,0,0,.9)}
+.reel .btn.fill{box-shadow:0 6px 22px rgba(0,0,0,.35)}
+.hero .now,.reel .now{color:#efe9df!important;text-shadow:0 1px 12px rgba(0,0,0,.7)}
+.hero .now::before,.reel .now::before{content:"";display:inline-block;width:7px;height:7px;margin-right:9px;border-radius:50%;background:var(--acc);vertical-align:1px}
 /* floating join tab */
 .join{position:fixed;right:max(2vw,16px);bottom:max(2.4vw,18px);z-index:45;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px 0 18px;border-radius:999px;background:var(--acc);color:#140c08;font:800 15px/1 'Inter Tight',sans-serif;text-transform:uppercase;letter-spacing:.02em;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .45s cubic-bezier(.16,.84,.2,1),opacity .35s,background .25s,color .25s}
 .join i{width:8px;height:8px;border-radius:50%;background:#140c08;animation:jp 2s ease-in-out infinite}
